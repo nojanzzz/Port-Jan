@@ -1,0 +1,119 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ProjectCard } from "@/components/ProjectCard";
+import { process, proof, services, site } from "@/content/site";
+import { getFeatured, getProject } from "@/lib/projects";
+
+export default function HomePage() {
+  const featured = getFeatured();
+  const heroProject = getProject("anthracnose-ugv");
+
+  return (
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="container hero__grid">
+          <div>
+            <span className="label label--accent">{site.name}</span>
+            <h1 id="hero-title">{site.positioning}</h1>
+            <p className="hero__support">{site.support}</p>
+            <div className="btn-row">
+              <Link href="/contact" className="btn btn--primary">Start a project</Link>
+              <Link href="/work" className="btn btn--secondary">See work</Link>
+            </div>
+            <p className="label hero__meta">{site.location}</p>
+          </div>
+          {heroProject?.hero && (
+            <figure className="hero__figure">
+              <div className="media">
+                <Image
+                  src={heroProject.hero.src}
+                  alt={heroProject.hero.alt}
+                  width={heroProject.hero.width}
+                  height={heroProject.hero.height}
+                  sizes="(min-width: 960px) 540px, 100vw"
+                  priority
+                />
+              </div>
+              <figcaption className="label">
+                <Link href={`/work/${heroProject.slug}`}>{heroProject.title}</Link> · {heroProject.statusLabel}
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="services-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="label">01 / Services</span>
+            <h2 id="services-title">What I can build for you</h2>
+          </div>
+          <div className="service-grid">
+            {services.filter((s) => s.onHome).map((s) => (
+              <div key={s.key} className="service-card">
+                <h3>{s.title}</h3>
+                <p>{s.short}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ marginTop: "var(--s-4)" }}>
+            <Link href="/services">All services and deliverables →</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="work-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="label">02 / Selected work</span>
+            <h2 id="work-title">Selected projects</h2>
+          </div>
+          <div className="card-grid card-grid--featured">
+            {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+          </div>
+          <p style={{ marginTop: "var(--s-5)" }}>
+            <Link href="/work">All projects →</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="process-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="label">03 / How I work</span>
+            <h2 id="process-title">From brief to files in four steps</h2>
+          </div>
+          <ol className="steps">
+            {process.map((step) => (
+              <li key={step.title} className="step">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-label="Proof">
+        <div className="container">
+          <ul className="proof">
+            {proof.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="cta-title">
+        <div className="container">
+          <div className="cta-band">
+            <h2 id="cta-title">Have a device that needs to exist?</h2>
+            <p>Send a short description of what it should do and where it will be used.</p>
+            <div className="btn-row">
+              <Link href="/contact" className="btn btn--primary">Start a project</Link>
+              <a href={`mailto:${site.email}`} className="btn btn--secondary">{site.email}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

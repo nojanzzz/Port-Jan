@@ -1,53 +1,83 @@
-# 🚀 Polymath Engineer Portfolio — Naufal Auzan Ramadhan
+# port-jan — Naufal Auzan Ramadhan
 
-A high-performance, dark-mode, and futuristic 3D portfolio website built with **React.js** and **Three.js**. This project showcases the intersection of hardware engineering, robotics, and software development.
+Portfolio site for freelance hardware product development: PCB design, mechanical CAD
+and firmware for IoT and robotics prototypes.
 
-![Portfolio Preview](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)
-![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20Three.js%20%7C%20IoT-blueviolet?style=for-the-badge)
+- **v2** (this branch) — Next.js rebuild. Brief and rules: [`docs/BRIEF.md`](docs/BRIEF.md), [`CLAUDE.md`](CLAUDE.md).
+- **v1** — the old Create React App site, preserved at git tag `v1`.
 
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript
+- Every page is statically generated; project pages come from `generateStaticParams`
+- Plain CSS with design tokens in [`app/globals.css`](app/globals.css); IBM Plex Sans/Mono via `next/font`
+- Markdown content parsed with `gray-matter` + `marked`
+- Contact form posts to [Web3Forms](https://web3forms.com)
+- Hosted on Vercel; every push to `v2` gets a preview URL
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (also type-checks)
+npm run typecheck
+```
+
+## Where things live
+
+```
+app/                 routes: /, /work, /work/[slug], /services, /about, /contact
+components/          UI components (no project copy in here)
+content/site.ts      site copy, services, process, canonical facts (BRIEF §6)
+content/projects/    one Markdown file per project → /work/<file name>
+lib/projects.ts      loads projects and enforces the case study template
+public/images/       optimized WebP images
+public/files/        the current CV (only)
+scripts/             image optimization
+```
+
+### Adding or editing a project
+
+Create `content/projects/<slug>.md`:
+
+```md
+---
+title: Project title
+tier: 1                 # 1 = full case study (featured on Home), 2 = short page
+order: 5
+status: built           # built | deployed | prototype | design | concept | todo
+statusLabel: Built · field-tested
+summary: One sentence shown on cards and as the page description.
+services: [pcb, cad, firmware, iot, fabrication, dashboard]
+hero: { src: /images/projects/<slug>.webp, width: 1600, height: 900, alt: Describe the photo. }
+youtube: VIDEO_ID       # optional; hero becomes a click-to-load video
+cad: https://a360.co/…  # optional; "Inspect the 3D model" link
+aiAssisted: true        # optional; adds the AI-assisted development note
+tools: [ESP32, Fusion 360]
 ---
 
-## 👨‍💻 About The Author
+## Problem
+## Constraints
+## My role
+## Design decisions
+## Build
+## Result
+## What I'd do differently
+```
 
-**Naufal Auzan Ramadhan** is a Computer Engineering student at **IPB University** who bridges the gap between mechanical fabrication, embedded systems, and modern web software. Dedicated to building "At Every Layer" — from welded chassis to real-time cloud-integrated dashboards.
+Tier 1 pages always render those seven sections in that order; a missing one shows a
+visible `TODO`. Any paragraph or list item starting with `TODO:` is highlighted.
 
-### 🛠️ Core Expertise
+### Adding an image
 
-- **Hardware**: Mechanical Fabrication (Welding, Lathe, Fabrication), PCB Design, & Hardware Integration.
-- **Embedded Systems**: Arduino, ESP32, Raspberry Pi, & RTK-GPS integration.
-- **Software**: React.js, JavaScript, Three.js (3D Visualization), & Python (Machine Learning/OpenCV).
-- **Robotics**: Autonomous UGV navigation, Teleoperation systems, & Agricultural Automation.
+```bash
+npm run images -- path/to/photo.jpg public/images/projects/<slug>.webp
+```
 
----
+The script resizes to 1600 px wide, converts to WebP, keeps the file under ~300 KB and
+prints the width and height to put in the content file.
 
-## ✨ Features
+## License
 
-- **3D Hero Section**: Interactive 3D component visualization using Three.js / React Three Fiber.
-- **Futuristic Terminal**: A custom simulated terminal experience reflecting a developer's environment.
-- **Mobile Responsive**: Fully adaptive layout for mobile, tablet, and desktop viewports, ensuring a premium experience on any device.
-- **Resume Integration**: Dynamic education and work experience timelines with downloadable ATS-friendly CVs and Certificates.
-- **Projects Showcase**: categorized grid displaying robotics, embedded, and software engineering projects.
-
----
-
-## 📦 Tech Stack
-
-- **Frontend**: React.js (Hooks, Functional Components)
-- **3D Engine**: Three.js & React Three Fiber
-- **Styling**: Vanilla CSS (Custom Variable Theme System)
-- **Deployment**: Optimized for Vercel / Netlify
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-  <p>Built with 🩻 + ⚡ by Naufal Auzan Ramadhan</p>
-  <p>Bogor, Indonesia</p>
-</div>
-
----
+MIT — see [LICENSE](LICENSE).
