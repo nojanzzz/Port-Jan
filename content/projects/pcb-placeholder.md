@@ -1,6 +1,7 @@
 ---
 title: "TODO: PCB design project"
 tier: 1
+hidden: true
 order: 4
 status: todo
 statusLabel: "TODO: status"

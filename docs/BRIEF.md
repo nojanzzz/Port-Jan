@@ -1,6 +1,6 @@
 # Portfolio v2 — Positioning & Build Brief
 
-Owner: Naufal Auzan Ramadhan · Version: 1 (3 Dec 2026)
+Owner: Naufal Auzan Ramadhan · Version: 2 (5 Dec 2026) — §2, §3, §5, §6, §7, §8, §11 updated
 Repo: `nojanzzz/port-jan` · Build on branch `v2` · v1 is preserved at tag `v1`
 
 This brief is the single source of truth for the v2 rebuild. **If a fact is not in this
@@ -26,12 +26,18 @@ What a visitor must understand within ~10 seconds:
 
 ## 2. Positioning
 
-**One-line positioning (working draft):**
-> Hardware product development — PCB design, mechanical CAD and firmware for IoT and
-> robotics prototypes.
+**Headline:**
+> I design and build hardware prototypes.
 
-**Identity:** a hardware-first engineer who can take an idea from schematic to enclosure to
-working prototype, and deliver a simple monitoring dashboard alongside it.
+**Supporting line:** Mechanical CAD, fabrication, and electronics and firmware for IoT and
+robotics prototypes.
+
+**Identity:** a hardware-first engineer who can take an idea from CAD model to welded frame
+to wired, working prototype, and deliver a simple monitoring dashboard alongside it.
+
+**PCB design is not a headline service yet.** Naufal's built electronics so far use
+perfboard, not custom PCBs. PCB design returns to the services once a real PCB project
+is on the site (see §11).
 
 **Not:** a "polymath", "engineer at every layer", or a full-stack web developer.
 Software is a supporting capability, never a headline.
@@ -40,14 +46,20 @@ Software is a supporting capability, never a headline.
 
 ## 3. Services (what clients can buy)
 
+Order on the site follows this table (strongest proof first).
+
 | Service | Deliverables | Proof on site |
 |---|---|---|
-| PCB design | Schematic, 2-layer layout, Gerbers, BOM | NFC attendance device; `TODO: PCB project files from Naufal` |
-| Mechanical CAD & enclosures | Fusion 360 models, STEP files, 3D-print-ready parts, renders | Grease-sprayer enclosure, dispenser enclosure, UGV designs |
-| Firmware | C/C++ firmware on ESP32 / Arduino (Arduino framework) | Attendance system, solar tracker, anthracnose UGV motor control |
-| IoT prototypes | Device + MQTT integration with the client's backend | NFC attendance system |
-| Fabrication (supporting) | Welded steel frames, lathe and metal work | Heavy-duty UGV chassis, solar tracker structure |
+| Mechanical CAD & enclosures | Fusion 360 models, STEP files, 3D-print-ready parts, renders | Modular UGV design, grease-sprayer enclosure, camera mast, mini combine |
+| Prototype fabrication | Welded steel frames, lathe and machined parts, drivetrain parts | ANTRACT robot (frames, hubs, tensioners), heavy-duty UGV chassis, solar tracker |
+| Electronics & firmware | Wiring schematics, perfboard assembly, C/C++ firmware on ESP32 / Arduino (Arduino framework) | NFC attendance devices (10 units deployed) |
+| IoT devices | Device + MQTT integration with the client's existing backend | NFC attendance devices |
 | Monitoring dashboard (add-on) | A simple web dashboard for the device | UGV teleoperation dashboard |
+| PCB design | Hidden until a real PCB project exists | `TODO: PCB project` |
+
+Do not show the PCB design service, or the PCB placeholder project, on the public site
+until Naufal supplies a real PCB project. Remove "PCB" from the home hero and services
+summary.
 
 Wording rule for the dashboard add-on: "built with AI-assisted development" must be
 stated honestly on the relevant case study (see §7).
@@ -84,16 +96,16 @@ Every page has its own URL. Browser back/forward and refresh must work.
 ### Tier 1 — full case studies (own page, featured on Home)
 | Slug | Project | Status label | Notes |
 |---|---|---|---|
-| `anthracnose-ugv` | Remote-controlled UGV for anthracnose detection | **Built · field-tested** | Flagship. Has YouTube video. NVIDIA Jetson + YOLOv8 + OpenCV, ESP32 motor control, hand-welded steel chassis. |
-| `nfc-attendance` | NFC attendance device for a school | **Deployed for a client** | Naufal designed the schematic, PCB, casing and firmware; device reads NFC cards (incl. Indonesian e-KTP) and sends scans over MQTT to the client's backend endpoint. Naufal did not build the backend. `TODO: confirm whether the school may be named.` |
-| `modular-ugv` | Modular semi-autonomous UGV (thesis) | **Design stage** | Raspberry Pi + RTK-GPS, autonomous + teleoperation modes. Complete Fusion 360 design and system architecture; fabrication planned 2027. Never claim it is built. |
-| `pcb-placeholder` | `TODO: PCB design project` | — | Placeholder card + page. Naufal will supply files later. |
+| `anthracnose-ugv` | ANTRACT — UGV for chili anthracnose detection | **Built · tested** | Flagship. **Team project**: Naufal did the mechanical work (welding frames/bodies, custom hubs, chain tensioners; lathe, drills, plasma cutter) plus soldering and wiring fixes. He did **not** build the detection system or firmware (Jetson Nano). Detection tested on real plants in a greenhouse chili field (earlier version); mechanics later rebuilt. The YouTube video is the operating guide of the rebuilt version. Content file is written — use it as is. |
+| `nfc-attendance` | NFC attendance devices for Ibnu Hajar Islamic School | **Deployed for a client · 10 units** | Naufal: wiring schematic, perfboard assembly, firmware, MQTT integration with the school's endpoint; ready-made enclosures; 3 display variants (16x2 I2C LCD, 20x4 I2C LCD, 1.8" SPI TFT). No custom PCB, no custom casing, did not build the backend. Content file is written. |
+| `modular-ugv` | Modular semi-autonomous UGV (thesis) | **Design stage** | Raspberry Pi + RTK-GPS, autonomous + teleoperation modes, built to take different attachments so it can do work (not only detection). Complete Fusion 360 design and system architecture; fabrication planned 2027. Never claim it is built. |
+| `pcb-placeholder` | `TODO: PCB design project` | — | Keep the content file, but hide the card and page from the site until real content exists. |
 
 ### Tier 2 — short project pages (in /work, not on Home)
 - Heavy-duty UGV chassis — **designed for** a 200 kg payload (design target, not load-tested).
 - Custom 3D-printed enclosure for an automatic grease-spraying device (Fusion 360).
 - Dual-axis solar tracker — Naufal was **mechanical PIC** (fabrication lead); ESP32, linear actuators, LDR sensors.
-- Automatic portable water dispenser — GAL16V8D logic, IR sensor, Fusion 360 enclosure, 3D printing, custom PCB.
+- Automatic portable water dispenser — GAL16V8D logic, IR sensor, Fusion 360 enclosure, 3D printing. `TODO: confirm whether it had a custom PCB.` **The current image is AI-enhanced: remove it.** Use an unedited frame from the demo video and link the demo video (`TODO: Google Drive link from Naufal`).
 - Adaptive UGV camera mast — three-camera mount (front/left/right), servo, mechanical design.
 - Semi-autonomous mini combine harvester — **Concept** (Fusion 360).
 - UGV teleoperation dashboard — supporting software (FastAPI, WebSockets, Leaflet.js); AI-assisted.
@@ -139,9 +151,13 @@ corrected by this brief, and mark sections without real content as `TODO:`.
   - Robotics Engineering Intern — Roboratory Indonesia, Bogor · Feb–Jun 2021
     (vocational-school internship)
 - English: IELTS 7.0 overall (Nov 2024). Show the score only — **never** link the report form.
-- Firmware: C/C++ in the Arduino framework (ESP32, Arduino boards). Do not claim
-  ESP-IDF, RTOS, bare-metal or STM32 firmware.
-- CAD: Fusion 360. PCB tools: `TODO: confirm (KiCad and/or Eagle)`.
+- Firmware: C/C++ in the Arduino framework (ESP32, Arduino boards), written by Naufal,
+  often with AI assistance. Do not claim ESP-IDF, RTOS, bare-metal or STM32 firmware.
+- Electronics: wiring schematics and perfboard assembly. No custom PCB projects yet.
+- Fabrication: MIG/SMAW welding, lathe, bench and hand drills, plasma cutter, 3D printing.
+- CAD: Fusion 360.
+- Client: Ibnu Hajar Islamic School, Bogor (10 NFC attendance devices, in use by staff
+  and employees).
 - Contact: nozanwork@gmail.com · linkedin.com/in/naufalauzanr · github.com/nojanzzz
 
 ---
@@ -156,20 +172,54 @@ corrected by this brief, and mark sections without real content as `TODO:`.
   architecture and hardware integration."
 - Do not claim performance figures (e.g. "20 Hz telemetry") unless Naufal confirms them.
 - Do not add projects, clients, testimonials or numbers that are not in this brief.
+- No AI-generated or AI-enhanced images of Naufal's work. Real photos, video frames and
+  real CAD renders only. A low-quality real image beats a polished fake one.
+- On team projects, state Naufal's own role precisely and name what others did.
 
 ---
 
-## 8. Design direction
+## 8. Design direction — "Engineering drawing" (chosen by Naufal)
 
-- Professional and content-first. Think engineering consultancy, not gaming UI.
-- Real photos and renders are the main visual element; give them space.
-- One accent color, neutral palette, highly readable body text (≥16px, good contrast).
-- Dark or light theme is the builder's call; propose one and keep it consistent.
-- A subtle technical accent (grid lines, monospace labels) is fine; no glow orbs,
-  no fake terminal, no decorative WebGL in the hero.
-- Optional: one interactive 3D model **of Naufal's own work** on a case study page,
-  lazy-loaded, never capturing page scroll.
-- Respect `prefers-reduced-motion`.
+The site should feel like a clean technical drawing sheet: paper, ink and one blueprint
+blue. Calm and precise — not fancy, not plain, not vibrant. Real photos and renders
+carry the color; the interface stays quiet.
+
+**Palette (checked for WCAG contrast on the paper background):**
+
+| Role | Hex | Notes |
+|---|---|---|
+| Paper (page background) | `#F4F3EE` | warm off-white, like drawing paper |
+| Panel (cards, raised areas) | `#FBFAF7` | |
+| Ink (headings, body text) | `#1D2228` | 14.4:1 on paper |
+| Muted ink (secondary text) | `#5A606A` | 5.7:1 on paper |
+| Drawing lines (borders, grid) | `#D9D6CC` | decorative only, never for text |
+| Blueprint blue (accent, links, primary button) | `#2D4F9E` | 6.9:1 on paper; white text on it 7.7:1 |
+| Blueprint blue hover | `#233F80` | |
+
+Status badges use quiet, desaturated tints (not bright green/purple pills).
+No orange anywhere.
+
+**Typography:** replace IBM Plex. Use a DIN-like or engineering grotesk for headings
+(for example Barlow or Barlow Semi Condensed), a highly readable sans for body text,
+and one monospace for small labels (dimensions, part numbers, captions). Self-host the
+fonts (`next/font/local`) so builds do not depend on Google Fonts.
+
+**Drawing details (use sparingly):**
+- A faint grid on the hero and section dividers, like graph paper.
+- Captions and labels styled like drawing annotations (e.g. `FIG. 01 — ANTRACT, rebuilt version`).
+- A title-block style footer (name, location, revision/date), like the corner block of a drawing sheet.
+- Thin 1px rules; no shadows, gradients, glows or glassmorphism.
+
+**Interactive elements — allowed only if they show Naufal's own work:**
+Every interactive element must pass three tests: (1) it is Naufal's actual work, (2) it
+helps a client judge his skill faster than a photo, (3) it is lightweight and never
+hijacks scrolling. Candidates, built only when the asset exists (see §11):
+- Hero: short, silent, looping video of ANTRACT driving (poster image first, lazy).
+- 3D viewer of Naufal's Fusion 360 models (GLB export) with an exploded-view toggle,
+  on case study pages only, loaded on click.
+- "CAD → built" comparison slider where a render and a real photo of the same object exist.
+
+Respect `prefers-reduced-motion`. No decorative WebGL, no fake terminal.
 
 ---
 
@@ -210,9 +260,11 @@ corrected by this brief, and mark sections without real content as `TODO:`.
 
 ## 11. Open items (from Naufal)
 
-- [ ] PCB project files / screenshots (placeholder until then)
-- [ ] Attendance device: schematic, PCB images, casing photos; permission to name the school
-- [ ] PCB tools actually used (KiCad / Eagle)
+- [ ] A real PCB project (PCB service and placeholder stay hidden until then)
+- [ ] Attendance devices: wiring schematic, perfboard close-ups, photos in use; reasons for 3 display variants, MQTT, perfboard, ready-made enclosures
+- [ ] ANTRACT: build photos; IPB TV field-test video link; confirm ~2 h run time
+- [ ] Water dispenser: unedited video frame + Google Drive demo link; did it have a custom PCB?
+- [ ] Assets for interactive elements: raw ANTRACT driving video, Fusion 360 files (GLB export), render + photo pairs
 - [ ] Photos currently hosted on Google Drive
 - [ ] Updated English CV
 - [ ] Final case study copy (written in chat with Claude)

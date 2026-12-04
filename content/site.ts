@@ -1,28 +1,27 @@
-// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md (§2, §3, §6).
+// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v2 (§2, §3, §6).
 // Components read from here; do not hard-code this copy in components.
 // Anything not confirmed by Naufal is marked "TODO:" and rendered visibly.
 
 export type ServiceKey =
-  | "pcb"
   | "cad"
-  | "firmware"
-  | "iot"
   | "fabrication"
-  | "dashboard";
+  | "firmware" // "Electronics & firmware" (key kept so content files stay unchanged)
+  | "iot"
+  | "dashboard"
+  | "pcb";
 
 export const site = {
   name: "Naufal Auzan Ramadhan",
   shortName: "Naufal Auzan",
-  tagline: "hardware product development",
+  tagline: "hardware prototypes",
   // TODO: confirm production domain (used for canonical URLs, sitemap and OG tags).
   url: "https://port-jan.vercel.app",
   location: "Bogor, Indonesia (GMT+7) · works remotely",
-  positioning:
-    "Hardware product development — PCB design, mechanical CAD and firmware for IoT and robotics prototypes.",
+  headline: "I design and build hardware prototypes.",
   support:
-    "I take an idea from schematic to enclosure to working prototype, and can deliver a simple monitoring dashboard alongside it.",
+    "Mechanical CAD, fabrication, and electronics and firmware for IoT and robotics prototypes.",
   description:
-    "Naufal Auzan Ramadhan — hardware product development: PCB design, mechanical CAD and firmware for IoT and robotics prototypes. Based in Bogor, Indonesia, working remotely.",
+    "Naufal Auzan Ramadhan designs and builds hardware prototypes: mechanical CAD, fabrication, and electronics and firmware for IoT and robotics. Based in Bogor, Indonesia, working remotely.",
   email: "nozanwork@gmail.com",
   linkedin: "https://www.linkedin.com/in/naufalauzanr",
   github: "https://github.com/nojanzzz",
@@ -30,6 +29,8 @@ export const site = {
   cv: "/files/CV_Naufal_Auzan_ATS.pdf",
   // Web3Forms public access key (carried over from v1; safe to expose client-side).
   web3formsKey: "c0d0a289-4d7e-4eb7-a7b6-b37350b88cef",
+  // Shown in the title-block footer, like the revision field of a drawing sheet.
+  revision: "v2",
 };
 
 export const nav = [
@@ -39,6 +40,7 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Order follows BRIEF §3 (strongest proof first).
 export const services: {
   key: ServiceKey;
   title: string;
@@ -46,42 +48,37 @@ export const services: {
   deliverables: string[];
   onHome: boolean;
   note?: string;
+  // Hidden services are not shown anywhere on the site (BRIEF §3: PCB design).
+  hidden?: boolean;
 }[] = [
-  {
-    key: "pcb",
-    title: "PCB design",
-    short: "Schematic capture and 2-layer board layout, ready to send to a fab house.",
-    deliverables: ["Schematic", "2-layer layout", "Gerbers", "BOM"],
-    onHome: true,
-  },
   {
     key: "cad",
     title: "Mechanical CAD & enclosures",
-    short: "Fusion 360 models and enclosures designed around your board and your use case.",
+    short: "Fusion 360 models and enclosures, designed around your electronics and how the device will be used.",
     deliverables: ["Fusion 360 models", "STEP files", "3D-print-ready parts", "Renders"],
     onHome: true,
   },
   {
-    key: "firmware",
-    title: "Firmware",
-    short: "C/C++ firmware on ESP32 and Arduino boards, written in the Arduino framework.",
-    deliverables: ["C/C++ firmware (Arduino framework)", "ESP32 / Arduino targets"],
+    key: "fabrication",
+    title: "Prototype fabrication",
+    short: "Welded steel frames, machined parts and drivetrain parts for prototypes that need a real structure.",
+    deliverables: ["Welded steel frames", "Lathe and machined parts", "Drivetrain parts"],
     onHome: true,
+  },
+  {
+    key: "firmware",
+    title: "Electronics & firmware",
+    short: "Wiring schematics, perfboard assembly and C/C++ firmware for ESP32 and Arduino boards.",
+    deliverables: ["Wiring schematics", "Perfboard assembly", "C/C++ firmware (Arduino framework)", "ESP32 / Arduino"],
+    onHome: true,
+    note: "Firmware written by me, often with AI assistance",
   },
   {
     key: "iot",
-    title: "IoT prototypes",
+    title: "IoT devices",
     short: "A working device that sends its data over MQTT to your existing backend.",
-    deliverables: ["Device prototype", "MQTT integration with your backend"],
+    deliverables: ["Device", "MQTT integration with your existing backend"],
     onHome: true,
-  },
-  {
-    key: "fabrication",
-    title: "Fabrication",
-    short: "Welded steel frames, lathe and metal work for prototypes that need a real structure.",
-    deliverables: ["Welded steel frames", "Lathe and metal work"],
-    onHome: false,
-    note: "Supporting service",
   },
   {
     key: "dashboard",
@@ -91,22 +88,31 @@ export const services: {
     onHome: false,
     note: "Add-on · built with AI-assisted development",
   },
+  {
+    key: "pcb",
+    title: "PCB design",
+    short: "TODO: returns once a real PCB project is on the site.",
+    deliverables: [],
+    onHome: false,
+    hidden: true,
+  },
 ];
+
+export const visibleServices = services.filter((s) => !s.hidden);
 
 export const serviceLabel = (key: ServiceKey) =>
   services.find((s) => s.key === key)?.title ?? key;
 
 export const process = [
-  { title: "Brief", text: "You describe what the device must do, where it will live and what it can cost." },
-  { title: "Design", text: "Schematic, board, enclosure and firmware are designed together, around the same constraints." },
+  { title: "Brief", text: "You describe what the device must do, where it will be used and what it can cost." },
+  { title: "Design", text: "CAD model, frame, wiring and firmware are planned together, around the same constraints." },
   { title: "Review", text: "You review models, renders and the plan before anything is fabricated." },
-  { title: "Files delivered", text: "You receive the source files, Gerbers, STEP files and firmware." },
+  { title: "Files delivered", text: "You receive the Fusion 360 and STEP files, wiring schematics and firmware source." },
 ];
 
-// TODO: confirm wording — "devices" (plural) and whether the school may be named.
 export const proof = [
-  "Field-tested UGV",
-  "Deployed attendance devices",
+  "10 NFC attendance devices deployed for a school",
+  "Team-built ANTRACT robot, tested on real chili plants",
   "IELTS 7.0",
 ];
 
@@ -138,10 +144,10 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Firmware", items: ["C/C++ (Arduino framework)", "ESP32", "Arduino boards"] },
-  // TODO: confirm PCB tools actually used (KiCad and/or Eagle).
-  { group: "CAD & PCB", items: ["Fusion 360", "TODO: PCB tool (KiCad / Eagle)"] },
-  { group: "Fabrication", items: ["Welding", "Lathe and metal work", "3D printing"] },
+  { group: "CAD", items: ["Fusion 360"] },
+  { group: "Fabrication", items: ["MIG/SMAW welding", "Lathe", "Bench and hand drills", "Plasma cutter", "3D printing"] },
+  { group: "Electronics", items: ["Wiring schematics", "Perfboard assembly"] },
+  { group: "Firmware", items: ["C/C++ (Arduino framework)", "ESP32", "Arduino boards"], note: "Written by me, often with AI assistance." },
 ];
 
 export const english = "IELTS 7.0 overall (Nov 2024)";

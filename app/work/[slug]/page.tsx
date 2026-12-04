@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StatusBadge } from "@/components/StatusBadge";
 import { YouTubeLite } from "@/components/YouTubeLite";
-import { serviceLabel, site } from "@/content/site";
+import { serviceLabel, site, visibleServices } from "@/content/site";
 import { getProject, getProjects } from "@/lib/projects";
 
 type Params = { slug: string };
@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         </header>
 
         {/* Hero image or video */}
-        <figure className="cs-hero" style={{ margin: "0 0 var(--s-7)" }}>
+        <figure className="cs-hero">
           {project.youtube && project.hero ? (
             <YouTubeLite id={project.youtube} title={project.videoTitle ?? project.title} poster={project.hero} />
           ) : project.hero ? (
@@ -79,16 +79,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           ) : (
             <div className="media media--placeholder" role="img" aria-label="Image to come">TODO: hero image</div>
           )}
-          {(project.youtube || project.cad) && (
-            <figcaption className="btn-row" style={{ marginTop: "var(--s-3)" }}>
-              {project.youtube && (
-                <a className="label" href={`https://youtu.be/${project.youtube}`}>Watch on YouTube ↗</a>
-              )}
-              {project.cad && (
-                <a className="label" href={project.cad}>Inspect the 3D model ↗</a>
-              )}
-            </figcaption>
-          )}
+          {/* Caption styled as a drawing annotation: FIG. 01 — ... */}
+          <figcaption className="fig">
+            <span>
+              <span className="fig__no">Fig. 01</span> —{" "}
+              {project.heroCaption ?? (project.youtube ? project.videoTitle ?? project.title : project.title)}
+            </span>
+            {project.youtube && (
+              <a href={`https://youtu.be/${project.youtube}`}>Watch on YouTube ↗</a>
+            )}
+            {project.cad && <a href={project.cad}>Inspect the 3D model ↗</a>}
+          </figcaption>
         </figure>
 
         {/* 2–8. Sections from the content file (template enforced in lib/projects.ts) */}
@@ -131,7 +132,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           <div>
             <h2 className="label" style={{ marginBottom: "var(--s-3)" }}>Related services</h2>
             <ul className="tags">
-              {project.services.map((s) => (
+              {project.services.filter((s) => visibleServices.some((v) => v.key === s)).map((s) => (
                 <li key={s}><Link className="tag" href={`/work?service=${s}`}>{serviceLabel(s)}</Link></li>
               ))}
             </ul>

@@ -5,7 +5,7 @@ order: 12
 status: built
 statusLabel: "Built"
 summary: "A dual-axis tracker that turns a solar panel array toward the sun using an ESP32, linear actuators and LDR sensors."
-services: [fabrication, firmware]
+services: [fabrication]
 hero:
   src: /images/projects/dual-axis-solar-tracker.webp
   width: 781

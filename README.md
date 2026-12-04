@@ -1,7 +1,7 @@
 # port-jan — Naufal Auzan Ramadhan
 
-Portfolio site for freelance hardware product development: PCB design, mechanical CAD
-and firmware for IoT and robotics prototypes.
+Portfolio site: I design and build hardware prototypes — mechanical CAD, fabrication,
+and electronics and firmware for IoT and robotics prototypes.
 
 - **v2** (this branch) — Next.js rebuild. Brief and rules: [`docs/BRIEF.md`](docs/BRIEF.md), [`CLAUDE.md`](CLAUDE.md).
 - **v1** — the old Create React App site, preserved at git tag `v1`.
@@ -10,7 +10,7 @@ and firmware for IoT and robotics prototypes.
 
 - [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript
 - Every page is statically generated; project pages come from `generateStaticParams`
-- Plain CSS with design tokens in [`app/globals.css`](app/globals.css); IBM Plex Sans/Mono via `next/font`
+- Plain CSS with design tokens in [`app/globals.css`](app/globals.css); Barlow Semi Condensed, Inter and JetBrains Mono, self-hosted in `app/fonts` via `next/font/local`
 - Markdown content parsed with `gray-matter` + `marked`
 - Contact form posts to [Web3Forms](https://web3forms.com)
 - Hosted on Vercel; every push to `v2` gets a preview URL
@@ -49,11 +49,13 @@ order: 5
 status: built           # built | deployed | prototype | design | concept | todo
 statusLabel: Built · field-tested
 summary: One sentence shown on cards and as the page description.
-services: [pcb, cad, firmware, iot, fabrication, dashboard]
+services: [cad, fabrication, firmware, iot, dashboard]   # pcb is hidden for now
 hero: { src: /images/projects/<slug>.webp, width: 1600, height: 900, alt: Describe the photo. }
 youtube: VIDEO_ID       # optional; hero becomes a click-to-load video
 cad: https://a360.co/…  # optional; "Inspect the 3D model" link
 aiAssisted: true        # optional; adds the AI-assisted development note
+hidden: true            # optional; keeps the file off the site entirely
+heroCaption: …          # optional; text after "FIG. 01 —" under the hero
 tools: [ESP32, Fusion 360]
 ---
 

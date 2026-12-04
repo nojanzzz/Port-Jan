@@ -4,7 +4,7 @@ tier: 1
 order: 3
 status: design
 statusLabel: Design stage
-summary: A modular ground vehicle based on a Raspberry Pi and RTK-GPS, with autonomous and teleoperation modes. The Fusion 360 design and system architecture are complete; fabrication is planned for 2027.
+summary: A modular ground vehicle based on a Raspberry Pi and RTK-GPS, with autonomous and teleoperation modes, built to take different attachments so it can do work in the field — not only detection. The Fusion 360 design and system architecture are complete; fabrication is planned for 2027.
 services: [cad]
 hero:
   src: /images/projects/modular-ugv.webp

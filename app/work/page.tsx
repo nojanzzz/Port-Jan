@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import { WorkFilter } from "@/components/WorkFilter";
-import { services } from "@/content/site";
+import { visibleServices } from "@/content/site";
 import { getProjects, toSummary } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Hardware projects by Naufal Auzan Ramadhan: PCBs, enclosures, firmware, IoT devices and UGVs, filterable by service.",
+  description: "Hardware projects by Naufal Auzan Ramadhan: CAD models, fabricated frames, IoT devices and UGVs, filterable by service.",
   alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   const projects = getProjects().map(toSummary);
-  const options = services
+  const options = visibleServices
     .filter((s) => projects.some((p) => p.services.includes(s.key)))
     .map((s) => ({ key: s.key, label: s.title }));
 

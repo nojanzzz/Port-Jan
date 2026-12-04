@@ -1,60 +1,74 @@
 ---
-title: Remote-controlled UGV for anthracnose detection
+title: ANTRACT — UGV for chili anthracnose detection
 tier: 1
 order: 1
 status: built
-statusLabel: Built · field-tested
-summary: A remote-controlled ground vehicle with an onboard camera and an NVIDIA Jetson that detects anthracnose disease on chili pepper plants in the field.
-services: [firmware, fabrication]
+statusLabel: Built · tested
+summary: A team-built ground robot that drives through chili pepper rows and detects anthracnose with an onboard camera and an NVIDIA Jetson Nano. I worked mainly on its mechanical system — frame welding, machining and drivetrain parts.
+services: [fabrication]
 hero:
   src: /images/projects/anthracnose-ugv.webp
   width: 1280
   height: 720
-  alt: The anthracnose-detection UGV parked outside a greenhouse — a grey box body with orange-and-yellow graphics, four rubber-tyred wheels with red hubs, a chain drive on the side and a camera on a tall black mast.
+  alt: The ANTRACT robot parked outside a greenhouse — a grey box body with orange-and-yellow graphics, four rubber-tyred wheels with red hubs, a chain drive on the side and a camera on a tall black mast.
 youtube: MMnwm0dKHDA
-videoTitle: Anthracnose-detection UGV field test
-tools: [NVIDIA Jetson, YOLOv8, OpenCV, ESP32, C/C++ (Arduino framework), SMAW welding]
+videoTitle: ANTRACT operating guide (rebuilt version)
+tools: [MIG/SMAW welding, Lathe, Plasma cutter, Bench and hand drills, Chain drive, Skid steering, NVIDIA Jetson Nano, ESP32]
 ---
 
 ## Problem
 
-Anthracnose is a fungal disease that damages chili pepper crops. The goal was a ground vehicle that can be driven through the field and detect infected plants from a camera feed.
+Anthracnose is a fungal disease that damages chili pepper plants and causes losses at every harvest. Finding infected plants means walking the rows and checking them by hand.
 
-TODO: who the vehicle was built for (research project, lab, farm partner) and why a ground vehicle rather than a handheld camera.
+ANTRACT was built at the Electromechanical Workshop of IPB University to bring automation into that job: a ground vehicle that drives along the rows and uses a camera and an onboard detection model to find infected plants, with the aim of being more precise and consistent than manual checking.
 
 ## Constraints
 
-TODO: budget, field conditions (terrain, mud, row spacing, heat), parts that were available, and the time available for the build.
+- **Terrain:** dry-land chili cultivation, so the robot drives on uneven soil between planted rows.
+- **Plant height:** chili plants vary in height, so the camera had to sit high enough to see them from above.
+- **Hand fabrication:** the frame, body and drivetrain parts were cut, welded and machined by hand in the workshop, not ordered from a machine shop.
+- **Team build:** four robots were built at the same time, so mechanical work was split across the team and rotated daily.
 
 ## My role
 
-TODO: state exactly what Naufal did versus the rest of the team — for example who designed and welded the chassis, who wrote the ESP32 motor-control firmware, who trained the YOLOv8 model and who integrated the Jetson.
+This was a team project. My part was mainly the **mechanical system**:
+
+- Welding the robot frames and body structures.
+- Fabricating drivetrain components such as custom wheel hubs and chain tensioners, using a lathe, bench and hand drills, and a plasma cutter.
+- Soldering and fixing wiring and electrical faults when they came up.
+
+Teammates handled the 3D design, the electronics, the core detection system and the firmware. I did not develop the Jetson Nano detection system; I followed that work closely to learn how it was built.
 
 ## Design decisions
 
-TODO: 2–4 decisions, each with the reason. Candidates from the build that need Naufal's reasoning:
-
-- An NVIDIA Jetson running YOLOv8 and OpenCV for detection on the vehicle, instead of streaming video to a laptop.
-- A separate ESP32 for motor control, so the vision computer and the drive system are independent.
-- A hand-welded steel chassis with a chain drive and four wheels.
-- A camera mounted on a tall mast above the vehicle body.
+- **Chain drive.** The team chose a chain drivetrain because it was the most affordable and reliable option available for a hand-built robot.
+- **Flexible chain tensioner.** I suggested adding a spring-loaded tensioner, similar to the ones on most motorcycles, so chain slack can be taken up without re-aligning the drivetrain. This makes field maintenance easier.
+- **Tall camera mast.** The camera height is set from the height of the chili plants, so the camera sees the canopy from above instead of from the side.
 
 ## Build
 
-The vehicle has three main parts:
+- **Structure:** welded steel frame and body.
+- **Drivetrain:** four wheels with chain drive and skid steering (each side driven separately, turning by speed difference).
+- **Detection:** a camera on a mast feeding an NVIDIA Jetson Nano that runs the disease-detection model.
+- **Control:** the robot is driven remotely.
 
-- **Vision:** an NVIDIA Jetson runs a YOLOv8 model with OpenCV on the feed from the mast-mounted camera. The model was trained on a curated chili pepper dataset.
-- **Drive and control:** an ESP32 handles motor control; the vehicle is driven remotely.
-- **Structure:** a hand-welded steel chassis with a chain drive and four wheels.
+After the first field tests, the team **rebuilt the mechanical system** to improve how the robot moves. The video at the top of this page is the operating guide for the rebuilt version.
 
-TODO: build photos, wiring or schematic screenshots and a CAD link (a360.co) if one exists.
+TODO: build photos of the frame, welds, hubs and tensioner.
 
 ## Result
 
-The vehicle was built and tested in the field; the field-test video is at the top of this page.
+- The detection system was tested on real chili plants in a greenhouse chili field and identified infected plants.
+- The mechanical frame was tested for durability.
+- TODO: confirm run time on one battery (around 2 hours, to be confirmed) before it is shown.
+- TODO: link to the IPB TV field-test video (earlier version of the robot).
 
-TODO: what was measured in the field (for example detection results on test plants, run time, terrain handled). No figures are shown until Naufal confirms them.
+What did not work well: because the parts were assembled by hand, some lacked precision, and the robot could drift off a straight line or turn on its own. With skid steering, an electrical fault on one side — that side not responding, or responding weakly — also made turns imprecise.
 
 ## What I'd do differently
 
-TODO: written with Naufal.
+The bigger lesson was about purpose. ANTRACT can only **detect and monitor**, and farmers can already do that by eye. A robot is far more useful when it can **act** — spray, cut, carry or harvest.
+
+That is why my thesis is a [modular semi-autonomous UGV](/work/modular-ugv): one base vehicle that can take different attachments to do real work in the field, not only collect data.
+
+On the mechanical side, the drifting showed how much hand-fabrication precision matters for a skid-steered vehicle. TODO: Naufal to confirm what he would change in the build (for example fixtures for welding, or tighter tolerances on the drivetrain).

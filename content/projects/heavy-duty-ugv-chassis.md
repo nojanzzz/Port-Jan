@@ -5,7 +5,7 @@ order: 10
 status: built
 statusLabel: "Built"
 summary: "A welded steel chassis for an unmanned ground vehicle, designed for a 200 kg payload. The payload figure is a design target; the chassis has not been load-tested."
-services: [cad, fabrication]
+services: [fabrication]
 hero:
   src: /images/projects/heavy-duty-ugv-chassis.webp
   width: 1219

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { process, services } from "@/content/site";
+import { process, visibleServices } from "@/content/site";
 import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "PCB design, mechanical CAD and enclosures, ESP32/Arduino firmware and IoT prototypes — what you receive and how a project runs.",
+  description: "Mechanical CAD and enclosures, prototype fabrication, electronics and ESP32/Arduino firmware, and IoT devices — what you receive and how a project runs.",
   alternates: { canonical: "/services" },
 };
 
@@ -23,7 +23,7 @@ export default function ServicesPage() {
       <section aria-labelledby="svc-list" style={{ marginBottom: "var(--s-8)" }}>
         <h2 id="svc-list" className="visually-hidden">Services and deliverables</h2>
         <dl className="dl">
-          {services.map((s) => {
+          {visibleServices.map((s) => {
             const proof = projects.filter((p) => p.services.includes(s.key));
             return (
               <div key={s.key} className="dl__row">
