@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a hardware project with Naufal Auzan Ramadhan — PCB design, enclosures, firmware and IoT prototypes, delivered remotely.",
+  description: "Start a hardware project with Naufal Auzan Ramadhan — mechanical CAD, fabrication, electronics and firmware for IoT and robotics prototypes, delivered remotely.",
   alternates: { canonical: "/contact" },
 };
 
@@ -14,7 +14,7 @@ export default function ContactPage() {
       <header className="page-head">
         <span className="label">Contact</span>
         <h1>Start a project</h1>
-        <p className="lede">Describe what you need built — a board, an enclosure, firmware or a full prototype. Internship enquiries are welcome too.</p>
+        <p className="lede">Describe what you need built — a CAD model, a frame, an enclosure, wired electronics and firmware, or a full prototype. Internship enquiries are welcome too.</p>
       </header>
       <div className="two-col">
         <ContactForm accessKey={site.web3formsKey} email={site.email} />

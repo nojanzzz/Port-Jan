@@ -23,6 +23,7 @@ export type Project = {
   summary: string;
   services: ServiceKey[];
   hero?: ProjectImage;
+  heroCaption?: string;
   youtube?: string;
   videoTitle?: string;
   cad?: string;
@@ -97,6 +98,7 @@ function load(file: string): Project {
     summary: data.summary ?? "TODO: summary",
     services: data.services ?? [],
     hero: data.hero,
+    heroCaption: data.heroCaption,
     youtube: data.youtube,
     videoTitle: data.videoTitle,
     cad: data.cad,
@@ -112,6 +114,9 @@ export function getProjects(): Project[] {
   if (!cache) {
     cache = readdirSync(DIR)
       .filter((f) => f.endsWith(".md"))
+      // `hidden: true` keeps a content file out of the site entirely (no card,
+      // no page, no sitemap entry) until it has real content — BRIEF §5.
+      .filter((f) => !matter(readFileSync(join(DIR, f), "utf8")).data.hidden)
       .map(load)
       .sort((a, b) => a.tier - b.tier || a.order - b.order);
   }

@@ -5,7 +5,7 @@ import { education, english, experience, site, skills } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Naufal Auzan Ramadhan — computer engineering student at IPB University building hardware prototypes: PCBs, enclosures and firmware.",
+  description: "Naufal Auzan Ramadhan — computer engineering student at IPB University who designs and builds hardware prototypes: CAD, fabrication, electronics and firmware.",
   alternates: { canonical: "/about" },
 };
 
@@ -74,14 +74,9 @@ export default function AboutPage() {
               <dt className="label">{g.group}</dt>
               <dd>
                 <ul className="tags">
-                  {g.items.map((item) =>
-                    item.startsWith("TODO:") ? (
-                      <li key={item} className="tag status--todo">{item}</li>
-                    ) : (
-                      <li key={item} className="tag">{item}</li>
-                    ),
-                  )}
+                  {g.items.map((item) => <li key={item} className="tag">{item}</li>)}
                 </ul>
+                {"note" in g && g.note && <p className="dl__sub" style={{ margin: "var(--s-2) 0 0" }}>{g.note}</p>}
               </dd>
             </div>
           ))}

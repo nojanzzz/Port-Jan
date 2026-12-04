@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
-import { process, proof, services, site } from "@/content/site";
+import { process, proof, site, visibleServices } from "@/content/site";
 import { getFeatured, getProject } from "@/lib/projects";
+
+function SectionRule() {
+  return <div className="container" aria-hidden="true"><div className="rule" /></div>;
+}
 
 export default function HomePage() {
   const featured = getFeatured();
@@ -10,11 +14,11 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero grid-paper" aria-labelledby="hero-title">
         <div className="container hero__grid">
           <div>
-            <span className="label label--accent">{site.name}</span>
-            <h1 id="hero-title">{site.positioning}</h1>
+            <span className="label label--blue">{site.name}</span>
+            <h1 id="hero-title">{site.headline}</h1>
             <p className="hero__support">{site.support}</p>
             <div className="btn-row">
               <Link href="/contact" className="btn btn--primary">Start a project</Link>
@@ -30,12 +34,16 @@ export default function HomePage() {
                   alt={heroProject.hero.alt}
                   width={heroProject.hero.width}
                   height={heroProject.hero.height}
-                  sizes="(min-width: 960px) 540px, 100vw"
+                  sizes="(min-width: 960px) 560px, 100vw"
                   priority
                 />
               </div>
-              <figcaption className="label">
-                <Link href={`/work/${heroProject.slug}`}>{heroProject.title}</Link> · {heroProject.statusLabel}
+              <figcaption className="fig">
+                <span>
+                  <span className="fig__no">Fig. 01</span> —{" "}
+                  <Link href={`/work/${heroProject.slug}`}>{heroProject.title}</Link>
+                </span>
+                <span>{heroProject.statusLabel}</span>
               </figcaption>
             </figure>
           )}
@@ -49,7 +57,7 @@ export default function HomePage() {
             <h2 id="services-title">What I can build for you</h2>
           </div>
           <div className="service-grid">
-            {services.filter((s) => s.onHome).map((s) => (
+            {visibleServices.filter((s) => s.onHome).map((s) => (
               <div key={s.key} className="service-card">
                 <h3>{s.title}</h3>
                 <p>{s.short}</p>
@@ -61,6 +69,8 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      <SectionRule />
 
       <section className="section" aria-labelledby="work-title">
         <div className="container">
@@ -76,6 +86,8 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      <SectionRule />
 
       <section className="section" aria-labelledby="process-title">
         <div className="container">
@@ -94,7 +106,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-label="Proof">
+      <SectionRule />
+
+      <section className="section" aria-label="Proof" style={{ paddingBlock: "var(--s-6)" }}>
         <div className="container">
           <ul className="proof">
             {proof.map((item) => <li key={item}>{item}</li>)}
@@ -102,9 +116,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="cta-title">
+      <section className="section" aria-labelledby="cta-title" style={{ paddingTop: "var(--s-5)" }}>
         <div className="container">
-          <div className="cta-band">
+          <div className="cta-band grid-paper">
             <h2 id="cta-title">Have a device that needs to exist?</h2>
             <p>Send a short description of what it should do and where it will be used.</p>
             <div className="btn-row">

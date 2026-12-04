@@ -18,7 +18,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container site-header__inner">
         <Link href="/" className="brand">
-          {site.shortName}
+          <span className="brand__name">{site.shortName}</span>
           <span className="brand__tag">{site.tagline}</span>
         </Link>
         <nav className="nav" aria-label="Main" data-open={open}>
