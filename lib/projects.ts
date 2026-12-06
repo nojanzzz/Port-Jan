@@ -125,8 +125,6 @@ export function getProjects(): Project[] {
 
 export const getProject = (slug: string) => getProjects().find((p) => p.slug === slug);
 
-export const getFeatured = () => getProjects().filter((p) => p.tier === 1);
-
 // The slice of a project that list views need (keeps client payloads small).
 export type ProjectSummary = Pick<
   Project,

@@ -1,15 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
-import { heroFigure, process, proof, site, visibleServices } from "@/content/site";
-import { getFeatured, getProject } from "@/lib/projects";
+import { heroFigure, process, proof, selectedWork, site, visibleServices } from "@/content/site";
+import { getProject, type Project } from "@/lib/projects";
 
 function SectionRule() {
   return <div className="container" aria-hidden="true"><div className="rule" /></div>;
 }
 
 export default function HomePage() {
-  const featured = getFeatured();
+  const featured = selectedWork.map(getProject).filter((p): p is Project => Boolean(p));
   const heroProject = getProject(heroFigure.slug);
 
   return (

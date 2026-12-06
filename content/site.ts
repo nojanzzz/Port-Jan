@@ -25,8 +25,9 @@ export const site = {
   email: "nozanwork@gmail.com",
   linkedin: "https://www.linkedin.com/in/naufalauzanr",
   github: "https://github.com/nojanzzz",
-  // TODO: Naufal supplies an updated English CV; this is the v1 file.
-  cv: "/files/CV_Naufal_Auzan_ATS.pdf",
+  // TODO: Naufal supplies an updated English CV. The download link stays hidden
+  // while this is null; the v1 file contradicts BRIEF §7 and is not linked.
+  cv: null as string | null,
   // Web3Forms public access key (carried over from v1; safe to expose client-side).
   web3formsKey: "c0d0a289-4d7e-4eb7-a7b6-b37350b88cef",
   // Shown in the title-block footer, like the revision field of a drawing sheet.
@@ -116,6 +117,15 @@ export const heroFigure = {
   slug: "modular-ugv",
   caption: "Modular UGV, Fusion 360 design · fabrication planned 2027",
 };
+
+// Home "Selected projects", in display order. The modular UGV is left out because
+// it is already the hero figure above.
+export const selectedWork = [
+  "anthracnose-ugv",
+  "nfc-attendance",
+  "heavy-duty-ugv-chassis",
+  "grease-sprayer-enclosure",
+];
 
 export const proof = [
   "10 NFC attendance devices built for a school, 7 in use",

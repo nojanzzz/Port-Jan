@@ -22,10 +22,10 @@ export default function AboutPage() {
         <div>
           <p className="todo">TODO: short story — written with Naufal in Phase 2.</p>
           <p className="btn-row">
-            <a href={site.cv} className="btn btn--secondary" download>Download CV (PDF)</a>
+            {site.cv && <a href={site.cv} className="btn btn--secondary" download>Download CV (PDF)</a>}
             <Link href="/contact" className="btn btn--primary">Start a project</Link>
           </p>
-          <p className="todo">TODO: Naufal supplies an updated English CV (current file is from v1).</p>
+          {!site.cv && <p className="todo">TODO: Naufal supplies an updated English CV; the download link is hidden until then.</p>}
         </div>
         <div className="media" style={{ maxWidth: "22rem" }}>
           <Image src="/images/naufal.webp" alt={`Portrait of ${site.name}`} width={900} height={900} sizes="352px" />
