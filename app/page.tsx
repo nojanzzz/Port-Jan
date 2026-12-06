@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
-import { process, proof, site, visibleServices } from "@/content/site";
+import { heroFigure, process, proof, site, visibleServices } from "@/content/site";
 import { getFeatured, getProject } from "@/lib/projects";
 
 function SectionRule() {
@@ -10,7 +10,7 @@ function SectionRule() {
 
 export default function HomePage() {
   const featured = getFeatured();
-  const heroProject = getProject("anthracnose-ugv");
+  const heroProject = getProject(heroFigure.slug);
 
   return (
     <>
@@ -41,9 +41,8 @@ export default function HomePage() {
               <figcaption className="fig">
                 <span>
                   <span className="fig__no">Fig. 01</span> —{" "}
-                  <Link href={`/work/${heroProject.slug}`}>{heroProject.title}</Link>
+                  <Link href={`/work/${heroProject.slug}`}>{heroFigure.caption}</Link>
                 </span>
-                <span>{heroProject.statusLabel}</span>
               </figcaption>
             </figure>
           )}

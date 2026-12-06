@@ -2,9 +2,9 @@
 title: PhytoPulse greenhouse dashboard
 tier: 2
 order: 17
-status: todo
-statusLabel: "TODO: status"
-summary: "A greenhouse monitoring dashboard with a 3D view of the greenhouse and sensor readings. Supporting software; it runs on simulated data. TODO: confirm whether it has been connected to real sensors."
+status: concept
+statusLabel: "Concept · working demo"
+summary: "A greenhouse monitoring dashboard with a 3D view of the greenhouse and sensor readings. A working demo that runs on simulated data. Supporting software."
 services: [dashboard]
 aiAssisted: true
 hero:

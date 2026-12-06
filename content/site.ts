@@ -110,8 +110,15 @@ export const process = [
   { title: "Files delivered", text: "You receive the Fusion 360 and STEP files, wiring schematics and firmware source." },
 ];
 
+// Home hero figure (BRIEF §4): the modular UGV render. The caption must say it is a
+// design, never imply it is built.
+export const heroFigure = {
+  slug: "modular-ugv",
+  caption: "Modular UGV, Fusion 360 design · fabrication planned 2027",
+};
+
 export const proof = [
-  "10 NFC attendance devices deployed for a school",
+  "10 NFC attendance devices built for a school, 7 in use",
   "Team-built ANTRACT robot, tested on real chili plants",
   "IELTS 7.0",
 ];

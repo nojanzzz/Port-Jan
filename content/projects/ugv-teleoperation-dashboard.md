@@ -2,9 +2,9 @@
 title: UGV teleoperation dashboard
 tier: 2
 order: 16
-status: todo
-statusLabel: "TODO: status"
-summary: "A browser dashboard for driving a UGV remotely, with a camera view, map and telemetry. Supporting software."
+status: concept
+statusLabel: "Concept · working demo"
+summary: "A browser dashboard for driving a UGV remotely, with a camera view, map and telemetry. A working demo, not connected to a deployed robot. Supporting software."
 services: [dashboard]
 aiAssisted: true
 hero:

@@ -2,8 +2,8 @@
 title: Enclosure for an automatic grease-spraying device
 tier: 2
 order: 11
-status: todo
-statusLabel: "TODO: status"
+status: built
+statusLabel: "Built"
 summary: "A custom 3D-printed enclosure for an automatic grease-spraying device, designed in Fusion 360."
 services: [cad]
 hero:

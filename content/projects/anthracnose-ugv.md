@@ -11,8 +11,8 @@ hero:
   width: 1280
   height: 720
   alt: The ANTRACT robot parked outside a greenhouse — a grey box body with orange-and-yellow graphics, four rubber-tyred wheels with red hubs, a chain drive on the side and a camera on a tall black mast.
-youtube: MMnwm0dKHDA
-videoTitle: ANTRACT operating guide (rebuilt version)
+youtube: fLMjJm7-5EE
+videoTitle: ANTRACT, rebuilt version (research group video)
 tools: [MIG/SMAW welding, Lathe, Plasma cutter, Bench and hand drills, Chain drive, Skid steering, NVIDIA Jetson Nano, ESP32]
 ---
 
@@ -52,16 +52,18 @@ Teammates handled the 3D design, the electronics, the core detection system and 
 - **Detection:** a camera on a mast feeding an NVIDIA Jetson Nano that runs the disease-detection model.
 - **Control:** the robot is driven remotely.
 
-After the first field tests, the team **rebuilt the mechanical system** to improve how the robot moves. The video at the top of this page is the operating guide for the rebuilt version.
+After the first field tests, the team **rebuilt the mechanical system** to improve how the robot moves, replacing the original tracks with pneumatic rubber wheels. The video at the top of this page shows the rebuilt version.
+
+- [Operating guide for the rebuilt version](https://youtu.be/MMnwm0dKHDA)
+- [Earlier tracked version on IPB TV](https://youtu.be/jrXheJxL2Qg)
 
 TODO: build photos of the frame, welds, hubs and tensioner.
 
 ## Result
 
-- The detection system was tested on real chili plants in a greenhouse chili field and identified infected plants.
+- The detection system was tested on real chili plants in a greenhouse chili field, on the earlier tracked version, and identified infected plants.
 - The mechanical frame was tested for durability.
 - TODO: confirm run time on one battery (around 2 hours, to be confirmed) before it is shown.
-- TODO: link to the IPB TV field-test video (earlier version of the robot).
 
 What did not work well: because the parts were assembled by hand, some lacked precision, and the robot could drift off a straight line or turn on its own. With skid steering, an electrical fault on one side — that side not responding, or responding weakly — also made turns imprecise.
 
@@ -71,4 +73,7 @@ The bigger lesson was about purpose. ANTRACT can only **detect and monitor**, an
 
 That is why my thesis is a [modular semi-autonomous UGV](/work/modular-ugv): one base vehicle that can take different attachments to do real work in the field, not only collect data.
 
-On the mechanical side, the drifting showed how much hand-fabrication precision matters for a skid-steered vehicle. TODO: Naufal to confirm what he would change in the build (for example fixtures for welding, or tighter tolerances on the drivetrain).
+On the mechanical side, I would rework the drivetrain:
+
+- **Motor.** The current MY1016Z geared motor still turns too fast and is relatively expensive. A detection robot should move slowly enough for the camera to capture clear images, and ANTRACT carries no heavy load, so it doesn't need much torque. A standard automotive wiper motor would give a lower, more controllable speed at a lower cost.
+- **Suspension.** The robot runs on bushings with no suspension, so bumps on the path shake the camera. A simple trailing-arm suspension would absorb those jolts and keep the camera readings steadier.

@@ -1,6 +1,6 @@
 # Portfolio v2 — Positioning & Build Brief
 
-Owner: Naufal Auzan Ramadhan · Version: 2 (5 Dec 2026) — §2, §3, §5, §6, §7, §8, §11 updated
+Owner: Naufal Auzan Ramadhan · Version: 3.1 (7 Dec 2026) — §3, §4, §5, §6, §8, §11 updated; ANTRACT, NFC and camera-mast content updated; school not named
 Repo: `nojanzzz/port-jan` · Build on branch `v2` · v1 is preserved at tag `v1`
 
 This brief is the single source of truth for the v2 rebuild. **If a fact is not in this
@@ -52,7 +52,7 @@ Order on the site follows this table (strongest proof first).
 |---|---|---|
 | Mechanical CAD & enclosures | Fusion 360 models, STEP files, 3D-print-ready parts, renders | Modular UGV design, grease-sprayer enclosure, camera mast, mini combine |
 | Prototype fabrication | Welded steel frames, lathe and machined parts, drivetrain parts | ANTRACT robot (frames, hubs, tensioners), heavy-duty UGV chassis, solar tracker |
-| Electronics & firmware | Wiring schematics, perfboard assembly, C/C++ firmware on ESP32 / Arduino (Arduino framework) | NFC attendance devices (10 units deployed) |
+| Electronics & firmware | Wiring schematics, perfboard assembly, C/C++ firmware on ESP32 / Arduino (Arduino framework) | NFC attendance devices (10 built, 7 in use) |
 | IoT devices | Device + MQTT integration with the client's existing backend | NFC attendance devices |
 | Monitoring dashboard (add-on) | A simple web dashboard for the device | UGV teleoperation dashboard |
 | PCB design | Hidden until a real PCB project exists | `TODO: PCB project` |
@@ -81,12 +81,13 @@ Every page has its own URL. Browser back/forward and refresh must work.
 
 ### Home (top to bottom)
 1. **Hero:** positioning line, one sentence of support, primary CTA ("Start a project" →
-   /contact) and secondary CTA ("See work" → /work). Visual: a **real photo** of the
-   anthracnose UGV or a strong render — no decorative 3D scenes.
-2. **Services summary:** 4 cards (PCB, CAD/enclosures, firmware, IoT prototypes).
+   /contact) and secondary CTA ("See work" → /work). Visual: **the Fusion 360 render of the
+   modular UGV (thesis)**, linking to /work/modular-ugv. Its caption must say it is a design,
+   e.g. `FIG. 01 — Modular UGV, Fusion 360 design · fabrication planned 2027`. Never imply it is built.
+2. **Services summary:** 4 cards (CAD & enclosures, prototype fabrication, electronics & firmware, IoT devices). No PCB.
 3. **Selected work:** 3–4 case studies (see §5 Tier 1), whole card clickable.
 4. **How I work:** brief → design → review → files delivered (4 short steps).
-5. **Proof strip:** e.g. "Field-tested UGV · Deployed attendance devices · IELTS 7.0".
+5. **Proof strip:** "10 NFC attendance devices built for a school, 7 in use · Team-built ANTRACT robot, tested on real chili plants · IELTS 7.0".
 6. **Final CTA** to /contact.
 
 ---
@@ -97,19 +98,19 @@ Every page has its own URL. Browser back/forward and refresh must work.
 | Slug | Project | Status label | Notes |
 |---|---|---|---|
 | `anthracnose-ugv` | ANTRACT — UGV for chili anthracnose detection | **Built · tested** | Flagship. **Team project**: Naufal did the mechanical work (welding frames/bodies, custom hubs, chain tensioners; lathe, drills, plasma cutter) plus soldering and wiring fixes. He did **not** build the detection system or firmware (Jetson Nano). Detection tested on real plants in a greenhouse chili field (earlier version); mechanics later rebuilt. The YouTube video is the operating guide of the rebuilt version. Content file is written — use it as is. |
-| `nfc-attendance` | NFC attendance devices for a school | **Deployed for a client · 10 units** | Naufal: wiring schematic, perfboard assembly, firmware, MQTT integration with the school's endpoint; ready-made enclosures; 3 display variants (16x2 I2C LCD, 20x4 I2C LCD, 1.8" SPI TFT). No custom PCB, no custom casing, did not build the backend. Content file is written. |
+| `nfc-attendance` | NFC attendance devices for a school | **Deployed for a client · 7 in use** (6 attendance across 3 areas, 1 card registration, 3 spares) | School supplied the parts (3 display types, ready-made enclosures) and its endpoints plus a basic test program. Naufal: Fritzing wiring schematic, perfboard assembly, firmware, MQTT integration with the school's endpoint; ready-made enclosures; 3 display variants (16x2 I2C LCD, 20x4 I2C LCD, 1.8" SPI TFT). No custom PCB, no custom casing, did not build the backend. Content file is written. |
 | `modular-ugv` | Modular semi-autonomous UGV (thesis) | **Design stage** | Raspberry Pi + RTK-GPS, autonomous + teleoperation modes, built to take different attachments so it can do work (not only detection). Complete Fusion 360 design and system architecture; fabrication planned 2027. Never claim it is built. |
 | `pcb-placeholder` | `TODO: PCB design project` | — | Keep the content file, but hide the card and page from the site until real content exists. |
 
 ### Tier 2 — short project pages (in /work, not on Home)
 - Heavy-duty UGV chassis — **designed for** a 200 kg payload (design target, not load-tested).
-- Custom 3D-printed enclosure for an automatic grease-spraying device (Fusion 360).
+- Custom 3D-printed enclosure for an automatic grease-spraying device (Fusion 360). Status: **Built**.
 - Dual-axis solar tracker — Naufal was **mechanical PIC** (fabrication lead); ESP32, linear actuators, LDR sensors.
 - Automatic portable water dispenser — GAL16V8D logic, IR sensor, Fusion 360 enclosure, 3D printing. `TODO: confirm whether it had a custom PCB.` **The current image is AI-enhanced: remove it.** Use an unedited frame from the demo video and link the demo video (`TODO: Google Drive link from Naufal`).
-- Adaptive UGV camera mast — three-camera mount (front/left/right), servo, mechanical design.
+- Adaptive UGV camera mast — three-camera mount (front/left/right), servo, mechanical design. Status: **Prototype · did not work as designed**. Content file written; use it as is.
 - Semi-autonomous mini combine harvester — **Concept** (Fusion 360).
-- UGV teleoperation dashboard — supporting software (FastAPI, WebSockets, Leaflet.js); AI-assisted.
-- PhytoPulse greenhouse dashboard — supporting software (React, Three.js); AI-assisted; simulated data unless Naufal confirms otherwise.
+- UGV teleoperation dashboard — supporting software (FastAPI, WebSockets, Leaflet.js); AI-assisted. Status: **Concept · working demo** (not connected to a deployed robot).
+- PhytoPulse greenhouse dashboard — supporting software (React, Three.js); AI-assisted; simulated data. Status: **Concept · working demo**.
 
 ### Remove from v2
 CineTimez (movie platform), PiggyNote (finance tracker), 3D product configurator — not
@@ -156,8 +157,8 @@ corrected by this brief, and mark sections without real content as `TODO:`.
 - Electronics: wiring schematics and perfboard assembly. No custom PCB projects yet.
 - Fabrication: MIG/SMAW welding, lathe, bench and hand drills, plasma cutter, 3D printing.
 - CAD: Fusion 360.
-- Client: a school in Bogor (10 NFC attendance devices, in use by staff
-  and employees).
+- Client: **do not name the school.** Say "a school in Bogor". 10 NFC devices built: 6 installed
+  for attendance across 3 areas, 1 for card registration, 3 spares.
 - Contact: nozanwork@gmail.com · linkedin.com/in/naufalauzanr · github.com/nojanzzz
 
 ---
@@ -214,7 +215,7 @@ fonts (`next/font/local`) so builds do not depend on Google Fonts.
 Every interactive element must pass three tests: (1) it is Naufal's actual work, (2) it
 helps a client judge his skill faster than a photo, (3) it is lightweight and never
 hijacks scrolling. Candidates, built only when the asset exists (see §11):
-- Hero: short, silent, looping video of ANTRACT driving (poster image first, lazy).
+- Hero: the modular UGV render (chosen by Naufal). Later option: a 3D viewer of the same model.
 - 3D viewer of Naufal's Fusion 360 models (GLB export) with an exploded-view toggle,
   on case study pages only, loaded on click.
 - "CAD → built" comparison slider where a render and a real photo of the same object exist.
@@ -264,7 +265,9 @@ Respect `prefers-reduced-motion`. No decorative WebGL, no fake terminal.
 - [ ] Attendance devices: wiring schematic, perfboard close-ups, photos in use; reasons for 3 display variants, MQTT, perfboard, ready-made enclosures
 - [ ] ANTRACT: build photos; IPB TV field-test video link; confirm ~2 h run time
 - [ ] Water dispenser: unedited video frame + Google Drive demo link; did it have a custom PCB?
-- [ ] Assets for interactive elements: raw ANTRACT driving video, Fusion 360 files (GLB export), render + photo pairs
+- [ ] Schematic files for all projects (Naufal is collecting them)
+- [ ] Camera mast: fixes Naufal would make (content file written)
+- [ ] Assets for interactive elements: Fusion 360 files of Naufal's own designs (modular UGV, grease enclosure, camera mast) as GLB; no ANTRACT CAD (Naufal was not on its design team)
 - [ ] Photos currently hosted on Google Drive
 - [ ] Updated English CV
 - [ ] Final case study copy (written in chat with Claude)
