@@ -4,21 +4,26 @@ import Image from "next/image";
 import { useState } from "react";
 import type { ProjectImage } from "@/lib/projects";
 
-// Shows a local poster image and loads the YouTube iframe only on click, so the
-// page does not pay for YouTube's ~1 MB of scripts up front.
+// Shows a local poster image (or a plain panel) and loads the YouTube iframe only
+// on click, so the page does not pay for YouTube's ~1 MB of scripts up front and
+// makes no request to YouTube until the visitor asks for the video.
 export function YouTubeLite({
   id,
   title,
   poster,
+  vertical = false,
+  priority = false,
 }: {
   id: string;
   title: string;
-  poster: ProjectImage;
+  poster?: ProjectImage;
+  vertical?: boolean;
+  priority?: boolean;
 }) {
   const [active, setActive] = useState(false);
 
   return (
-    <div className="media video">
+    <div className={vertical ? "media video video--vertical" : "media video"}>
       {active ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
@@ -28,14 +33,18 @@ export function YouTubeLite({
         />
       ) : (
         <>
-          <Image
-            src={poster.src}
-            alt={poster.alt}
-            width={poster.width}
-            height={poster.height}
-            sizes="(min-width: 1200px) 1120px, 100vw"
-            priority
-          />
+          {poster ? (
+            <Image
+              src={poster.src}
+              alt={poster.alt}
+              width={poster.width}
+              height={poster.height}
+              sizes={vertical ? "(min-width: 600px) 20rem, 100vw" : "(min-width: 1200px) 1120px, 100vw"}
+              priority={priority}
+            />
+          ) : (
+            <span className="video__panel" aria-hidden="true">{title}</span>
+          )}
           {/* Button sits over the poster so the image keeps its own alt text */}
           <button type="button" className="video__button" onClick={() => setActive(true)}>
             <span className="video__play">

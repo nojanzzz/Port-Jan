@@ -15,6 +15,10 @@ export type ProjectImage = { src: string; width: number; height: number; alt: st
 // width/height come from `npm run images` so next/image can reserve space.
 export type GalleryImage = ProjectImage & { caption: string };
 
+// Optional `videos` in frontmatter (BRIEF §9), rendered in the Result section.
+// Vertical videos are YouTube Shorts and get a 9:16 frame.
+export type ProjectVideo = { id: string; title: string; orientation: "vertical" | "horizontal" };
+
 export type Section = { key: string; title: string; html: string };
 
 export type Project = {
@@ -29,6 +33,7 @@ export type Project = {
   hero?: ProjectImage;
   heroCaption?: string;
   gallery: GalleryImage[];
+  videos: ProjectVideo[];
   youtube?: string;
   videoTitle?: string;
   cad?: string;
@@ -112,6 +117,14 @@ function load(file: string): Project {
     }
   }
 
+  const videos: ProjectVideo[] = (data.videos ?? []).map((v: Partial<ProjectVideo>) => {
+    const orientation = v.orientation ?? "horizontal";
+    if (!v.id || !v.title || (orientation !== "vertical" && orientation !== "horizontal")) {
+      throw new Error(`${file}: every video needs an id, a title and orientation vertical|horizontal`);
+    }
+    return { id: String(v.id), title: v.title, orientation };
+  });
+
   return {
     slug,
     title: data.title,
@@ -124,6 +137,7 @@ function load(file: string): Project {
     hero: data.hero,
     heroCaption: data.heroCaption,
     gallery,
+    videos,
     youtube: data.youtube,
     videoTitle: data.videoTitle,
     cad: data.cad,

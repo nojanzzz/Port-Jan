@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { process, visibleServices } from "@/content/site";
+import { process, visibleServices, workingTogether } from "@/content/site";
 import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Mechanical CAD and enclosures, prototype fabrication, electronics and ESP32/Arduino firmware, and IoT devices — what you receive and how a project runs.",
+  description: "Mechanical CAD and enclosures, prototype fabrication, PCB design in KiCad, electronics and ESP32/Arduino firmware, and IoT devices — what you receive and how a project runs.",
   alternates: { canonical: "/services" },
 };
 
@@ -69,7 +69,20 @@ export default function ServicesPage() {
         </ol>
       </section>
 
-      <p className="todo">TODO: Phase 2 — pricing/engagement model, typical timelines and what the client needs to provide.</p>
+      <section aria-labelledby="terms-title" style={{ marginBottom: "var(--s-8)" }}>
+        <div className="section-head">
+          <span className="label">Terms</span>
+          <h2 id="terms-title">Working together</h2>
+        </div>
+        <dl className="dl">
+          {workingTogether.map((item) => (
+            <div key={item.title} className="dl__row">
+              <dt><div className="dl__title">{item.title}</div></dt>
+              <dd><p style={{ margin: 0 }}>{item.text}</p></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <div className="cta-band">
         <h2>Tell me about your device</h2>

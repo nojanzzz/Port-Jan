@@ -1,4 +1,4 @@
-// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v4.1 (§2, §3, §6).
+// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v4.2 (§2, §3, §6).
 // Components read from here; do not hard-code this copy in components.
 // Anything not confirmed by Naufal is marked "TODO:" and rendered visibly.
 
@@ -108,6 +108,34 @@ export const process = [
   { title: "Design", text: "CAD model, frame, wiring and firmware are planned together, around the same constraints." },
   { title: "Review", text: "You review models, renders and the plan before anything is fabricated." },
   { title: "Files delivered", text: "You receive the Fusion 360 and STEP files, wiring schematics and firmware source." },
+];
+
+// Services page, "Working together" (BRIEF §3). Copy used as written; no prices on the site.
+export const workingTogether = [
+  {
+    title: "Fixed price per project.",
+    text: "Tell me what the device has to do. I reply with a written quote: what you will receive, how many revision rounds are included, the timeline, and one fixed price. No hourly billing.",
+  },
+  {
+    title: "Payment in two parts.",
+    text: "50% to start, 50% on delivery of the final files or device. Larger projects can be paid by milestone instead.",
+  },
+  {
+    title: "What I need from you.",
+    text: "A short description of what the device must do, any limits on size, power or budget, and any drawings, schematics or code you already have.",
+  },
+  {
+    title: "Timeline.",
+    text: "Agreed in each quote — a single enclosure and a full prototype are very different jobs.",
+  },
+  {
+    title: "What you receive.",
+    text: "Source files (Fusion 360, KiCad, firmware code) and, where relevant, manufacturing files (STEP, STL, Gerber).",
+  },
+  {
+    title: "Language.",
+    text: "Written updates in English or Indonesian; based in GMT+7.",
+  },
 ];
 
 // Home hero figure (BRIEF §4): the modular UGV render. The caption must say it is a

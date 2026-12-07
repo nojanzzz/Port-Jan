@@ -1,6 +1,6 @@
 # Portfolio v2 — Positioning & Build Brief
 
-Owner: Naufal Auzan Ramadhan · Version: 4.1 (7 Dec 2026) — §4 and §6 now include PCB design; grease sprayer and NFC case studies updated with new images
+Owner: Naufal Auzan Ramadhan · Version: 4.2 (7 Dec 2026) — §3 "Working together" copy added (replaces the Services TODO); §9 multiple videos and vertical (Shorts) support
 Repo: `nojanzzz/port-jan` · Build on branch `v2` · v1 is preserved at tag `v1`
 
 This brief is the single source of truth for the v2 rebuild. **If a fact is not in this
@@ -56,6 +56,17 @@ Order on the site follows this table (strongest proof first).
 | Electronics & firmware | Wiring schematics, perfboard assembly, C/C++ firmware on ESP32 / Arduino (Arduino framework) | NFC attendance devices (10 built, 7 in use), grease sprayer |
 | IoT devices | Device + MQTT integration with the client's existing backend | NFC attendance devices |
 | Monitoring dashboard (add-on) | A simple web dashboard for the device | UGV teleoperation dashboard |
+
+### Working together (Services page — replaces the pricing TODO)
+
+Use this copy as written (store it in `content/`, not in the component). No prices on the site.
+
+- **Fixed price per project.** Tell me what the device has to do. I reply with a written quote: what you will receive, how many revision rounds are included, the timeline, and one fixed price. No hourly billing.
+- **Payment in two parts.** 50% to start, 50% on delivery of the final files or device. Larger projects can be paid by milestone instead.
+- **What I need from you.** A short description of what the device must do, any limits on size, power or budget, and any drawings, schematics or code you already have.
+- **Timeline.** Agreed in each quote — a single enclosure and a full prototype are very different jobs.
+- **What you receive.** Source files (Fusion 360, KiCad, firmware code) and, where relevant, manufacturing files (STEP, STL, Gerber).
+- **Language.** Written updates in English or Indonesian; based in GMT+7.
 
 Show the PCB design service again, third in the order above. Delete the `pcb-placeholder`
 project file: the grease sprayer is the PCB proof.
@@ -224,6 +235,11 @@ Respect `prefers-reduced-motion`. No decorative WebGL, no fake terminal.
 
 ## 9. Technical requirements
 
+- **Multiple videos:** support an optional `videos` list in project frontmatter (`id`, `title`,
+  `orientation: vertical | horizontal`). Vertical videos (YouTube Shorts) render in a 9:16
+  frame, side by side on desktop and stacked on mobile, using the same lazy YouTube player.
+  Place them in the Result section under a small "Videos" heading. Keep the existing
+  single `youtube` hero field working for ANTRACT.
 - **Project galleries:** support an optional `gallery` list in project frontmatter
   (`src`, `alt`, `caption`). Render it in the Build section as figures with the captions
   shown (drawing-annotation style). Optimize every gallery image like the hero.

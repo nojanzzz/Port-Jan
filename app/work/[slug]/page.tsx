@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { StatusBadge } from "@/components/StatusBadge";
+import { VideoList } from "@/components/VideoList";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { serviceLabel, site, visibleServices } from "@/content/site";
 import { getProject, getProjects } from "@/lib/projects";
@@ -49,6 +50,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const galleryKey = project.sections.some((s) => s.key === "build")
     ? "build"
     : project.sections.at(-1)?.key;
+  // The videos list goes in the Result section (BRIEF §9), with the same fallback.
+  const videosKey = project.sections.some((s) => s.key === "result")
+    ? "result"
+    : project.sections.at(-1)?.key;
 
   return (
     <article>
@@ -71,7 +76,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         {/* Hero image or video */}
         <figure className={portraitHero ? "cs-hero cs-hero--portrait" : "cs-hero"}>
           {project.youtube && project.hero ? (
-            <YouTubeLite id={project.youtube} title={project.videoTitle ?? project.title} poster={project.hero} />
+            <YouTubeLite id={project.youtube} title={project.videoTitle ?? project.title} poster={project.hero} priority />
           ) : project.hero ? (
             <div className="media">
               <Image
@@ -120,6 +125,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 </h2>
                 <div dangerouslySetInnerHTML={{ __html: s.html }} />
                 {s.key === galleryKey && project.gallery.length > 0 && <Gallery images={project.gallery} />}
+                {s.key === videosKey && project.videos.length > 0 && <VideoList videos={project.videos} />}
               </section>
             ))}
           </div>

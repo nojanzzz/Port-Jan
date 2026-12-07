@@ -25,7 +25,7 @@ gallery:
   - src: /images/projects/nfc-all-units.webp
     width: 1600
     height: 900
-    alt: The batch of attendance devices laid out on a workbench during assembly, with all three display types, a digital multimeter, jumper wires, pliers and a rotary tool.
+    alt: The batch of attendance devices laid out on a patterned cloth during assembly, with all three display types, a digital multimeter, jumper wires, pliers and a rotary tool.
     caption: FIG. 04 — The batch during assembly and testing
   - src: /images/projects/nfc-assembly.webp
     width: 1600
@@ -47,7 +47,14 @@ gallery:
     height: 1167
     alt: Fritzing wiring diagram of the 16x2 LCD variant — the ESP32 with the I2C LCD and NFC reader sharing one I2C bus, and two status LEDs with resistors.
     caption: FIG. 08 — Wiring, 16x2 LCD variant (Fritzing)
-tools: [ESP32, NFC reader, MQTT, C/C++ (Arduino framework), Fritzing, Perfboard, I2C LCD 16x2, I2C LCD 20x4, 1.8" SPI TFT]
+videos:
+  - id: GzpWH8u_MD4
+    title: Attendance device in use — card tap and response
+    orientation: vertical
+  - id: BzNYYA23DFo
+    title: Attendance device in use — second demo
+    orientation: vertical
+tools: [ESP32 DevKit (ESP-WROOM-32), PN532 NFC module, MQTT, C/C++ (Arduino framework), Fritzing, Perfboard, I2C LCD 16x2, I2C LCD 20x4, 1.8" SPI TFT]
 ---
 
 ## Problem
