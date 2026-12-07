@@ -32,6 +32,21 @@ gallery:
     height: 900
     alt: An open enclosure showing the wiring inside — an ESP32 dev board screwed to the case, the LCD's I2C backpack and the NFC reader — next to a multimeter used for testing.
     caption: FIG. 05 — Wiring inside one unit
+  - src: /images/projects/nfc-wiring-tft.webp
+    width: 1800
+    height: 1228
+    alt: Fritzing wiring diagram of the TFT variant — an ESP32 dev board wired to a 1.8-inch SPI TFT display, an NFC reader module over I2C, and two status LEDs with resistors.
+    caption: FIG. 06 — Wiring, 1.8" TFT variant (Fritzing)
+  - src: /images/projects/nfc-wiring-lcd2004.webp
+    width: 1509
+    height: 1206
+    alt: Fritzing wiring diagram of the 20x4 LCD variant — the ESP32 drives the I2C LCD and the NFC reader on the same two-wire I2C bus, plus two status LEDs.
+    caption: FIG. 07 — Wiring, 20x4 LCD variant (Fritzing)
+  - src: /images/projects/nfc-wiring-lcd1602.webp
+    width: 1509
+    height: 1167
+    alt: Fritzing wiring diagram of the 16x2 LCD variant — the ESP32 with the I2C LCD and NFC reader sharing one I2C bus, and two status LEDs with resistors.
+    caption: FIG. 08 — Wiring, 16x2 LCD variant (Fritzing)
 tools: [ESP32, NFC reader, MQTT, C/C++ (Arduino framework), Fritzing, Perfboard, I2C LCD 16x2, I2C LCD 20x4, 1.8" SPI TFT]
 ---
 
@@ -56,12 +71,13 @@ I did not build the school's backend or database, and I did not design the enclo
 ## Design decisions
 
 - **One firmware design, three displays.** The ten devices use a 16x2 I2C LCD, a 20x4 I2C LCD and a 1.8-inch SPI TFT, as the school required, so the firmware had to support all three.
+- **Shared I2C bus.** On the LCD variants, the NFC reader and the display share the same two I2C wires, which keeps the wiring inside each unit to a minimum. The TFT variant drives its display over SPI and keeps the reader on I2C.
 - **Perfboard instead of a custom PCB.** It was the quickest option: no waiting for a PCB fabrication service.
 - **MQTT to the existing endpoint,** so the devices plug into the system the school already ran.
 
 ## Build
 
-TODO: Fritzing schematic (Naufal to supply).
+Each display variant has its own wiring diagram, drawn in Fritzing (FIG. 06–08). Every unit was wired and soldered by hand on perfboard and tested with a multimeter before closing the case.
 
 ## Result
 
@@ -71,4 +87,6 @@ The devices were installed in April 2026 and have been in daily use since, with 
 
 ## What I'd do differently
 
-TODO: written with Naufal (for example, moving from perfboard to a custom PCB for a larger run).
+- **A fabricated PCB instead of perfboard**, so every unit is wired identically and assembly is faster.
+- **My own enclosure design**, more compact and neater than the ready-made boxes.
+- **A better power supply.** The 5 V adapters powering the ESP32 sometimes make the LCD go blank or misbehave until the device is unplugged and plugged back in, which points to an unstable supply.
