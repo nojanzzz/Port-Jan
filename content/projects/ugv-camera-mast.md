@@ -4,22 +4,26 @@ tier: 2
 order: 14
 status: prototype
 statusLabel: Prototype · did not work as designed
-summary: "A height-adjustable three-camera mast (front, left and right) for a UGV, driven by a motorized lead screw. I designed it in Fusion 360 and built a prototype; it did not run smoothly, and the lessons are below."
-services: [cad]
+summary: "A course team project: a height-adjustable mast for three cameras, meant as an attachment for the ANTRACT robot. I built the mechanical structure and handled assembly and integration. The prototype did not run smoothly and was not finished."
+services: [fabrication]
 hero:
   src: /images/projects/ugv-camera-mast.webp
   width: 1521
   height: 667
-  alt: "CAD render (Fusion 360) of the design, not a photo: of a blue camera mast with three webcams on brackets facing front, left and right, on vertical rods above a mounting plate."
+  alt: "CAD render (Fusion 360) of the design, not a photo — a blue camera mast with three webcams on brackets facing front, left and right, on vertical rods above a mounting plate."
 cad: https://a360.co/3NPSSsc
 tools: [Fusion 360, DC motor, Threaded rod lead screw, Mechanical design]
 ---
 
 ## Overview
 
-Chili plants grow to different heights, so a fixed camera can't frame every plant well. This mast was designed to move three cameras — facing front, left and right — up and down to match the plant.
+A team project for an IoT course, built alongside the ANTRACT robot in the same research group. Chili plants grow to different heights, so the goal was a mast that moves three cameras — facing front, left and right — up and down to match each plant.
 
-The image above is the Fusion 360 design. I built a prototype, but I don't have clear photos or video of it.
+The image above is the team's Fusion 360 design, shown with the designer's permission. I don't have clear photos or video of the built prototype.
+
+## My role
+
+A teammate designed the mast. I was responsible for the mechanical side and the physical construction, and I helped assemble and integrate the whole system so it could run.
 
 ## How it works
 
@@ -30,10 +34,4 @@ A long threaded rod is coupled directly to a DC motor. The camera bracket is fix
 - **Wobbling rod.** The threaded rod wasn't mounted perfectly straight or precisely enough, so it wobbled as it turned. The bracket then jammed at certain points instead of moving smoothly.
 - **Not enough travel.** The rod was too short to give the range of camera heights needed to record plants of different sizes.
 
-## What I learned
-
-TODO: Naufal to confirm the fixes he would make (for example, supporting the rod with a bearing at both ends, adding guide rails so the bracket doesn't rely on the rod alone, and a longer rod for more travel).
-
-## My role
-
-I designed the mast in Fusion 360 and built the prototype. TODO: confirm.
+Because of these problems and the time available, the prototype was not finished.

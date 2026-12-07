@@ -2,21 +2,20 @@
 title: Automatic portable water dispenser
 tier: 2
 order: 13
-status: todo
-statusLabel: "TODO: status"
-summary: "A sensor-triggered water dispenser using GAL16V8D programmable logic and an IR sensor, with a 3D-printed enclosure designed in Fusion 360."
-services: [cad]
-tools: [GAL16V8D, IR sensor, Fusion 360, 3D printing]
+status: built
+statusLabel: "Built"
+summary: "A course team project: a water dispenser triggered by an IR sensor and controlled by GAL16V8D programmable logic. I assembled the electronics and hardware and tested the device until it worked."
+services: [firmware]
+tools: [GAL16V8D programmable logic, IR sensor, Circuit assembly]
 ---
 
 ## Overview
 
-TODO: Phase 2 — short project write-up.
-
-TODO: confirm whether the dispenser had a custom PCB.
-
-TODO: unedited frame from the demo video as the image, and the demo video link (Google Drive) from Naufal.
+A team project for a university course: a portable dispenser that releases water when its IR sensor is triggered, with the control logic programmed into a GAL16V8D chip.
 
 ## My role
 
-TODO: Phase 2.
+I assembled the electronic circuit and the hardware, and tested the device until it was fully working.
+
+TODO: unedited frame from the demo video as the image, and the demo video (YouTube, unlisted) from Naufal.
+TODO: did the dispenser use a custom PCB, and who designed the enclosure?
