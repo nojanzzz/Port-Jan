@@ -11,6 +11,10 @@ export type Status = "built" | "deployed" | "prototype" | "design" | "concept" |
 
 export type ProjectImage = { src: string; width: number; height: number; alt: string };
 
+// Optional `gallery` in frontmatter (BRIEF §9), rendered in the Build section.
+// width/height come from `npm run images` so next/image can reserve space.
+export type GalleryImage = ProjectImage & { caption: string };
+
 export type Section = { key: string; title: string; html: string };
 
 export type Project = {
@@ -24,6 +28,7 @@ export type Project = {
   services: ServiceKey[];
   hero?: ProjectImage;
   heroCaption?: string;
+  gallery: GalleryImage[];
   youtube?: string;
   videoTitle?: string;
   cad?: string;
@@ -76,16 +81,35 @@ function load(file: string): Project {
 
   if (data.tier === 1) {
     // Enforce the case study template: fixed order, nothing silently missing.
+    // Extra sections in the content file (e.g. "How it works") are kept, right
+    // after the template section they follow in the file.
+    const templateKeys = new Set<string>(CASE_STUDY_SECTIONS.map((s) => s.key));
     const byKey = new Map(sections.map((s) => [s.key, s]));
-    const ordered = CASE_STUDY_SECTIONS.map(
-      ({ key, title }) =>
+    const extrasAfter = new Map<string, Section[]>();
+    let anchor = "";
+    for (const s of sections) {
+      if (templateKeys.has(s.key)) anchor = s.key;
+      else extrasAfter.set(anchor, [...(extrasAfter.get(anchor) ?? []), s]);
+    }
+    const ordered = [
+      ...(extrasAfter.get("") ?? []),
+      ...CASE_STUDY_SECTIONS.flatMap(({ key, title }) => [
         byKey.get(key) ?? {
           key,
           title,
           html: `<p class="todo">TODO: ${title} — not written yet.</p>`,
         },
-    );
+        ...(extrasAfter.get(key) ?? []),
+      ]),
+    ];
     sections.splice(0, sections.length, ...ordered);
+  }
+
+  const gallery: GalleryImage[] = data.gallery ?? [];
+  for (const g of gallery) {
+    if (!g.src || !g.alt || !g.caption || !g.width || !g.height) {
+      throw new Error(`${file}: every gallery item needs src, width, height, alt and caption`);
+    }
   }
 
   return {
@@ -99,6 +123,7 @@ function load(file: string): Project {
     services: data.services ?? [],
     hero: data.hero,
     heroCaption: data.heroCaption,
+    gallery,
     youtube: data.youtube,
     videoTitle: data.videoTitle,
     cad: data.cad,

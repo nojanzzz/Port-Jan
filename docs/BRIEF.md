@@ -1,6 +1,6 @@
 # Portfolio v2 — Positioning & Build Brief
 
-Owner: Naufal Auzan Ramadhan · Version: 3.1 (7 Dec 2026) — §3, §4, §5, §6, §8, §11 updated; ANTRACT, NFC and camera-mast content updated; school not named
+Owner: Naufal Auzan Ramadhan · Version: 4 (7 Dec 2026) — PCB design is back (§2, §3, §5); grease sprayer becomes a Tier 1 case study with a gallery; §9 gallery support; §11 updated
 Repo: `nojanzzz/port-jan` · Build on branch `v2` · v1 is preserved at tag `v1`
 
 This brief is the single source of truth for the v2 rebuild. **If a fact is not in this
@@ -35,9 +35,9 @@ robotics prototypes.
 **Identity:** a hardware-first engineer who can take an idea from CAD model to welded frame
 to wired, working prototype, and deliver a simple monitoring dashboard alongside it.
 
-**PCB design is not a headline service yet.** Naufal's built electronics so far use
-perfboard, not custom PCBs. PCB design returns to the services once a real PCB project
-is on the site (see §11).
+**PCB design is a service, with one real project behind it.** The grease sprayer
+controller board was designed in KiCad and fabricated. Keep the claim at that level:
+simple, practical carrier boards, not complex multilayer design.
 
 **Not:** a "polymath", "engineer at every layer", or a full-stack web developer.
 Software is a supporting capability, never a headline.
@@ -52,14 +52,13 @@ Order on the site follows this table (strongest proof first).
 |---|---|---|
 | Mechanical CAD & enclosures | Fusion 360 models, STEP files, 3D-print-ready parts, renders | Modular UGV design, grease-sprayer enclosure, camera mast, mini combine |
 | Prototype fabrication | Welded steel frames, lathe and machined parts, drivetrain parts | ANTRACT robot (frames, hubs, tensioners), heavy-duty UGV chassis, solar tracker |
-| Electronics & firmware | Wiring schematics, perfboard assembly, C/C++ firmware on ESP32 / Arduino (Arduino framework) | NFC attendance devices (10 built, 7 in use) |
+| PCB design | Schematic and layout in KiCad, Gerber files ready for fabrication | Grease sprayer controller board (designed, fabricated, installed) |
+| Electronics & firmware | Wiring schematics, perfboard assembly, C/C++ firmware on ESP32 / Arduino (Arduino framework) | NFC attendance devices (10 built, 7 in use), grease sprayer |
 | IoT devices | Device + MQTT integration with the client's existing backend | NFC attendance devices |
 | Monitoring dashboard (add-on) | A simple web dashboard for the device | UGV teleoperation dashboard |
-| PCB design | Hidden until a real PCB project exists | `TODO: PCB project` |
 
-Do not show the PCB design service, or the PCB placeholder project, on the public site
-until Naufal supplies a real PCB project. Remove "PCB" from the home hero and services
-summary.
+Show the PCB design service again, third in the order above. Delete the `pcb-placeholder`
+project file: the grease sprayer is the PCB proof.
 
 Wording rule for the dashboard add-on: "built with AI-assisted development" must be
 stated honestly on the relevant case study (see §7).
@@ -100,11 +99,10 @@ Every page has its own URL. Browser back/forward and refresh must work.
 | `anthracnose-ugv` | ANTRACT — UGV for chili anthracnose detection | **Built · tested** | Flagship. **Team project**: Naufal did the mechanical work (welding frames/bodies, custom hubs, chain tensioners; lathe, drills, plasma cutter) plus soldering and wiring fixes. He did **not** build the detection system or firmware (Jetson Nano). Detection tested on real plants in a greenhouse chili field (earlier version); mechanics later rebuilt. The YouTube video is the operating guide of the rebuilt version. Content file is written — use it as is. |
 | `nfc-attendance` | NFC attendance devices for a school | **Deployed for a client · 7 in use** (6 attendance across 3 areas, 1 card registration, 3 spares) | School supplied the parts (3 display types, ready-made enclosures) and its endpoints plus a basic test program. Naufal: Fritzing wiring schematic, perfboard assembly, firmware, MQTT integration with the school's endpoint; ready-made enclosures; 3 display variants (16x2 I2C LCD, 20x4 I2C LCD, 1.8" SPI TFT). No custom PCB, no custom casing, did not build the backend. Content file is written. |
 | `modular-ugv` | Modular semi-autonomous UGV (thesis) | **Design stage** | Raspberry Pi + RTK-GPS, autonomous + teleoperation modes, built to take different attachments so it can do work (not only detection). Complete Fusion 360 design and system architecture; fabrication planned 2027. Never claim it is built. |
-| `pcb-placeholder` | `TODO: PCB design project` | — | Keep the content file, but hide the card and page from the site until real content exists. |
+| `grease-sprayer` | Automatic grease sprayer with vibration monitoring | **Delivered to a client · installed** | Paid freelance project (Dec 2025 – Apr 2026). Naufal: KiCad PCB (fabricated), Fusion 360 housing, 3D printing, assembly, testing; helped adapt an existing web dashboard. Never name the client or say whose project it was. Content file and images are written — use as is. Replaces `grease-sprayer-enclosure` and `pcb-placeholder` (delete both; redirect `/work/grease-sprayer-enclosure` to `/work/grease-sprayer`). |
 
 ### Tier 2 — short project pages (in /work, not on Home)
 - Heavy-duty UGV chassis — **designed for** a 200 kg payload (design target, not load-tested).
-- Custom 3D-printed enclosure for an automatic grease-spraying device (Fusion 360). Status: **Built**.
 - Dual-axis solar tracker — Naufal was **mechanical PIC** (fabrication lead); ESP32, linear actuators, LDR sensors.
 - Automatic portable water dispenser — GAL16V8D logic, IR sensor, Fusion 360 enclosure, 3D printing. `TODO: confirm whether it had a custom PCB.` **The current image is AI-enhanced: remove it.** Use an unedited frame from the demo video and link the demo video (`TODO: Google Drive link from Naufal`).
 - Adaptive UGV camera mast — three-camera mount (front/left/right), servo, mechanical design. Status: **Prototype · did not work as designed**. Content file written; use it as is.
@@ -226,6 +224,10 @@ Respect `prefers-reduced-motion`. No decorative WebGL, no fake terminal.
 
 ## 9. Technical requirements
 
+- **Project galleries:** support an optional `gallery` list in project frontmatter
+  (`src`, `alt`, `caption`). Render it in the Build section as figures with the captions
+  shown (drawing-annotation style). Optimize every gallery image like the hero.
+
 - **Framework:** Next.js (App Router) with static generation, content in MDX or
   structured files under `content/`. Replace Create React App entirely.
 - Each project page is generated from its content file.
@@ -261,7 +263,9 @@ Respect `prefers-reduced-motion`. No decorative WebGL, no fake terminal.
 
 ## 11. Open items (from Naufal)
 
-- [ ] A real PCB project (PCB service and placeholder stay hidden until then)
+- [x] A real PCB project — grease sprayer (done)
+- [ ] Grease sprayer: who wrote the firmware; anything measured after installation; what Naufal would do differently
+- [ ] NFC photos: Naufal downloads the Drive folder "NFCT attendance system" into `assets-raw/nfc/` (not committed); pick the best 4–6, optimize, write alt text by looking at each photo, and never show a face, a name, an ID card number or the school's name in any image
 - [ ] Attendance devices: wiring schematic, perfboard close-ups, photos in use; reasons for 3 display variants, MQTT, perfboard, ready-made enclosures
 - [ ] ANTRACT: build photos; IPB TV field-test video link; confirm ~2 h run time
 - [ ] Water dispenser: unedited video frame + Google Drive demo link; did it have a custom PCB?

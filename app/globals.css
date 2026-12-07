@@ -359,6 +359,16 @@ li.todo { list-style: none; margin-left: calc(-1 * var(--s-5)); }
 .cs-head h1 { margin-block: var(--s-4); max-width: 22ch; }
 .cs-head .lede { font-size: 1.1875rem; color: var(--ink-muted); max-width: var(--prose); margin: 0; }
 .cs-hero { margin: 0 0 var(--s-7); }
+/* Portrait photos would fill several screens at full width. */
+.cs-hero--portrait { max-width: 30rem; }
+
+/* Project gallery (BRIEF §9): figures in the Build section */
+.gallery {
+  display: grid; gap: var(--s-6) var(--s-5); align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  margin: var(--s-5) 0 0;
+}
+.gallery__item { margin: 0; }
 
 .cs-layout { display: grid; gap: var(--s-7); grid-template-columns: 1fr; padding-bottom: var(--s-8); }
 @media (min-width: 960px) { .cs-layout { grid-template-columns: 13rem 1fr; } }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Gallery } from "@/components/Gallery";
 import { StatusBadge } from "@/components/StatusBadge";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { serviceLabel, site, visibleServices } from "@/content/site";
@@ -42,6 +43,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const prev = all[i - 1];
   const next = all[i + 1];
   const isCaseStudy = project.tier === 1;
+  const portraitHero = project.hero && !project.youtube && project.hero.height > project.hero.width;
+  // The gallery goes in the Build section (BRIEF §9), or after the last section
+  // on pages without one.
+  const galleryKey = project.sections.some((s) => s.key === "build")
+    ? "build"
+    : project.sections.at(-1)?.key;
 
   return (
     <article>
@@ -62,7 +69,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         </header>
 
         {/* Hero image or video */}
-        <figure className="cs-hero">
+        <figure className={portraitHero ? "cs-hero cs-hero--portrait" : "cs-hero"}>
           {project.youtube && project.hero ? (
             <YouTubeLite id={project.youtube} title={project.videoTitle ?? project.title} poster={project.hero} />
           ) : project.hero ? (
@@ -72,7 +79,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                 alt={project.hero.alt}
                 width={project.hero.width}
                 height={project.hero.height}
-                sizes="(min-width: 1200px) 1120px, 100vw"
+                sizes={portraitHero ? "(min-width: 560px) 30rem, 100vw" : "(min-width: 1200px) 1120px, 100vw"}
                 priority
               />
             </div>
@@ -112,6 +119,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                   {s.title}
                 </h2>
                 <div dangerouslySetInnerHTML={{ __html: s.html }} />
+                {s.key === galleryKey && project.gallery.length > 0 && <Gallery images={project.gallery} />}
               </section>
             ))}
           </div>

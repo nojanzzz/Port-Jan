@@ -16,3 +16,6 @@ next-env.d.ts
 # misc
 .DS_Store
 npm-debug.log*
+
+# raw source photos (optimized copies live in public/images)
+/assets-raw/
