@@ -1,6 +1,6 @@
 # Portfolio v2 — Positioning & Build Brief
 
-Owner: Naufal Auzan Ramadhan · Version: 4 (7 Dec 2026) — PCB design is back (§2, §3, §5); grease sprayer becomes a Tier 1 case study with a gallery; §9 gallery support; §11 updated
+Owner: Naufal Auzan Ramadhan · Version: 4.1 (7 Dec 2026) — §4 and §6 now include PCB design; grease sprayer and NFC case studies updated with new images
 Repo: `nojanzzz/port-jan` · Build on branch `v2` · v1 is preserved at tag `v1`
 
 This brief is the single source of truth for the v2 rebuild. **If a fact is not in this
@@ -83,7 +83,7 @@ Every page has its own URL. Browser back/forward and refresh must work.
    /contact) and secondary CTA ("See work" → /work). Visual: **the Fusion 360 render of the
    modular UGV (thesis)**, linking to /work/modular-ugv. Its caption must say it is a design,
    e.g. `FIG. 01 — Modular UGV, Fusion 360 design · fabrication planned 2027`. Never imply it is built.
-2. **Services summary:** 4 cards (CAD & enclosures, prototype fabrication, electronics & firmware, IoT devices). No PCB.
+2. **Services summary:** 5 cards in the §3 order: CAD & enclosures, prototype fabrication, PCB design, electronics & firmware, IoT devices.
 3. **Selected work:** 3–4 case studies (see §5 Tier 1), whole card clickable.
 4. **How I work:** brief → design → review → files delivered (4 short steps).
 5. **Proof strip:** "10 NFC attendance devices built for a school, 7 in use · Team-built ANTRACT robot, tested on real chili plants · IELTS 7.0".
@@ -152,7 +152,7 @@ corrected by this brief, and mark sections without real content as `TODO:`.
 - English: IELTS 7.0 overall (Nov 2024). Show the score only — **never** link the report form.
 - Firmware: C/C++ in the Arduino framework (ESP32, Arduino boards), written by Naufal,
   often with AI assistance. Do not claim ESP-IDF, RTOS, bare-metal or STM32 firmware.
-- Electronics: wiring schematics and perfboard assembly. No custom PCB projects yet.
+- Electronics: wiring schematics (Fritzing, KiCad), perfboard assembly, and one custom PCB designed in KiCad and fabricated (grease sprayer). Add KiCad to the About page skills.
 - Fabrication: MIG/SMAW welding, lathe, bench and hand drills, plasma cutter, 3D printing.
 - CAD: Fusion 360.
 - Client: **do not name the school.** Say "a school in Bogor". 10 NFC devices built: 6 installed

@@ -1,4 +1,4 @@
-// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v4 (§2, §3, §6).
+// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v4.1 (§2, §3, §6).
 // Components read from here; do not hard-code this copy in components.
 // Anything not confirmed by Naufal is marked "TODO:" and rendered visibly.
 
@@ -71,8 +71,7 @@ export const services: {
     title: "PCB design",
     short: "Simple, practical carrier boards: schematic and layout in KiCad, ready to send to a fabrication service.",
     deliverables: ["Schematic and layout in KiCad", "Gerber files ready for fabrication"],
-    // BRIEF §4: the home services summary stays at 4 cards, without PCB.
-    onHome: false,
+    onHome: true,
   },
   {
     key: "firmware",
@@ -163,7 +162,7 @@ export const experience = [
 export const skills = [
   { group: "CAD", items: ["Fusion 360"] },
   { group: "Fabrication", items: ["MIG/SMAW welding", "Lathe", "Bench and hand drills", "Plasma cutter", "3D printing"] },
-  { group: "Electronics", items: ["Wiring schematics", "Perfboard assembly"] },
+  { group: "Electronics", items: ["Wiring schematics (Fritzing, KiCad)", "Perfboard assembly", "PCB design (KiCad)"], note: "One custom PCB so far: designed in KiCad and fabricated (grease sprayer)." },
   { group: "Firmware", items: ["C/C++ (Arduino framework)", "ESP32", "Arduino boards"], note: "Written by me, often with AI assistance." },
 ];
 
