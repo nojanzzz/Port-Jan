@@ -53,5 +53,3 @@ A team project for a university course: a portable dispenser that pumps water wh
 I assembled the electronic circuit and the hardware on perfboard, and tested the device until it was fully working.
 
 The enclosure is a free model from Thingiverse that a teammate found, printed on the campus workshop's 3D printer.
-
-TODO: link and credit the original Thingiverse model and its author.

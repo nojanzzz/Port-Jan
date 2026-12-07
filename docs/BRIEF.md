@@ -1,6 +1,6 @@
 # Portfolio v2 — Positioning & Build Brief
 
-Owner: Naufal Auzan Ramadhan · Version: 4.2 (7 Dec 2026) — §3 "Working together" copy added (replaces the Services TODO); §9 multiple videos and vertical (Shorts) support
+Owner: Naufal Auzan Ramadhan · Version: 4.3 (8 Dec 2026) — §7 AI-assisted wording; new §12 About page copy, skills and CV; design-stage projects may skip "What I'd do differently"
 Repo: `nojanzzz/port-jan` · Build on branch `v2` · v1 is preserved at tag `v1`
 
 This brief is the single source of truth for the v2 rebuild. **If a fact is not in this
@@ -178,8 +178,10 @@ corrected by this brief, and mark sections without real content as `TODO:`.
 - No skill percentages or skill bars.
 - Status labels must be accurate: Built / Deployed / Prototype / Design stage / Concept.
 - "Designed for 200 kg payload", never "rated for".
-- Software projects state: "Built with AI-assisted development; I designed the system
-  architecture and hardware integration."
+- Software projects state: "Built with AI-assisted development: I came up with the concept
+  and the features and adjusted the result; most of the code was written with AI tools."
+  Use this exact wording wherever the AI-assisted note appears (including the notice in
+  `app/work/[slug]/page.tsx`).
 - Do not claim performance figures (e.g. "20 Hz telemetry") unless Naufal confirms them.
 - Do not add projects, clients, testimonials or numbers that are not in this brief.
 - No AI-generated or AI-enhanced images of Naufal's work. Real photos, video frames and
@@ -291,3 +293,32 @@ Respect `prefers-reduced-motion`. No decorative WebGL, no fake terminal.
 - [ ] Photos currently hosted on Google Drive
 - [ ] Updated English CV
 - [ ] Final case study copy (written in chat with Claude)
+
+
+---
+
+## 12. About page, skills and CV (v4.3)
+
+**Story** (replaces the About TODO; store in `content/`, render as paragraphs):
+
+> I'm Naufal, a hardware engineer based in Bogor, Indonesia. I design and build prototypes: the 3D model, the welded or printed structure, and the electronics and firmware that make it work.
+>
+> Most of what I know, I learned because a project needed it. I started with robotics kits during a vocational-school internship, then moved on to microcontrollers, and picked up welding, machining and CAD at IPB University's Electromechanical Workshop, building agricultural robots with a research team. Since 2025 I've also taken on freelance work — ten NFC attendance devices for a school and an automatic grease sprayer for an industrial machine, both installed and in use.
+>
+> I'm finishing a D-IV in Computer Engineering Technology at IPB University (expected 2027). My thesis is a modular ground robot for corn fields that can carry different tools.
+>
+> I work remotely, write in English and Indonesian, and I'm most useful on small hardware projects where one person takes a device from idea to working prototype.
+
+**Skills** (replace the current `skills` list in `content/site.ts`):
+
+| Group | Items | Note |
+|---|---|---|
+| CAD | Fusion 360 | |
+| Fabrication | SMAW and MIG/FCAW welding, Plasma cutting, Lathe, Bench and hand drills, 3D printing | |
+| Electronics | PCB design (KiCad), Wiring schematics (Fritzing), Perfboard assembly, Soldering | One custom PCB so far: designed in KiCad and fabricated (grease sprayer). |
+| Firmware & IoT | C/C++ (Arduino framework), ESP32 / ESP32-S3, Raspberry Pi, MQTT, NFC (PN532) | Written by me, often with AI assistance. |
+| Software (supporting) | Python, JavaScript, React, FastAPI, PHP/Laravel, MySQL, PostgreSQL | |
+
+**CV:** serve `public/files/Naufal_Auzan_Ramadhan_CV.pdf` and set `site.cv` to `/files/Naufal_Auzan_Ramadhan_CV.pdf`, which shows the download button on About.
+
+**Design-stage projects:** a project with `status: design` may leave out "What I'd do differently" without a TODO (the modular UGV keeps one visible TODO only until it is built — remove that line and the heading for now).

@@ -1,4 +1,4 @@
-// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v4.2 (§2, §3, §6).
+// Site-wide copy and canonical facts. Source of truth: docs/BRIEF.md v4.3 (§2, §3, §6, §12).
 // Components read from here; do not hard-code this copy in components.
 // Anything not confirmed by Naufal is marked "TODO:" and rendered visibly.
 
@@ -25,9 +25,8 @@ export const site = {
   email: "nozanwork@gmail.com",
   linkedin: "https://www.linkedin.com/in/naufalauzanr",
   github: "https://github.com/nojanzzz",
-  // TODO: Naufal supplies an updated English CV. The download link stays hidden
-  // while this is null; the v1 file contradicts BRIEF §7 and is not linked.
-  cv: null as string | null,
+  // English CV (BRIEF §12). The About page shows the download button when this is set.
+  cv: "/files/Naufal_Auzan_Ramadhan_CV.pdf" as string | null,
   // Web3Forms public access key (carried over from v1; safe to expose client-side).
   web3formsKey: "c0d0a289-4d7e-4eb7-a7b6-b37350b88cef",
   // Shown in the title-block footer, like the revision field of a drawing sheet.
@@ -187,11 +186,21 @@ export const experience = [
   },
 ];
 
-export const skills = [
+// About page story (BRIEF §12), rendered as paragraphs.
+export const aboutStory = [
+  "I'm Naufal, a hardware engineer based in Bogor, Indonesia. I design and build prototypes: the 3D model, the welded or printed structure, and the electronics and firmware that make it work.",
+  "Most of what I know, I learned because a project needed it. I started with robotics kits during a vocational-school internship, then moved on to microcontrollers, and picked up welding, machining and CAD at IPB University's Electromechanical Workshop, building agricultural robots with a research team. Since 2025 I've also taken on freelance work — ten NFC attendance devices for a school and an automatic grease sprayer for an industrial machine, both installed and in use.",
+  "I'm finishing a D-IV in Computer Engineering Technology at IPB University (expected 2027). My thesis is a modular ground robot for corn fields that can carry different tools.",
+  "I work remotely, write in English and Indonesian, and I'm most useful on small hardware projects where one person takes a device from idea to working prototype.",
+];
+
+// Skills (BRIEF §12). No percentages or bars (BRIEF §7).
+export const skills: { group: string; items: string[]; note?: string }[] = [
   { group: "CAD", items: ["Fusion 360"] },
-  { group: "Fabrication", items: ["MIG/SMAW welding", "Lathe", "Bench and hand drills", "Plasma cutter", "3D printing"] },
-  { group: "Electronics", items: ["Wiring schematics (Fritzing, KiCad)", "Perfboard assembly", "PCB design (KiCad)"], note: "One custom PCB so far: designed in KiCad and fabricated (grease sprayer)." },
-  { group: "Firmware", items: ["C/C++ (Arduino framework)", "ESP32", "Arduino boards"], note: "Written by me, often with AI assistance." },
+  { group: "Fabrication", items: ["SMAW and MIG/FCAW welding", "Plasma cutting", "Lathe", "Bench and hand drills", "3D printing"] },
+  { group: "Electronics", items: ["PCB design (KiCad)", "Wiring schematics (Fritzing)", "Perfboard assembly", "Soldering"], note: "One custom PCB so far: designed in KiCad and fabricated (grease sprayer)." },
+  { group: "Firmware & IoT", items: ["C/C++ (Arduino framework)", "ESP32 / ESP32-S3", "Raspberry Pi", "MQTT", "NFC (PN532)"], note: "Written by me, often with AI assistance." },
+  { group: "Software (supporting)", items: ["Python", "JavaScript", "React", "FastAPI", "PHP/Laravel", "MySQL", "PostgreSQL"] },
 ];
 
 export const english = "IELTS 7.0 overall (Nov 2024)";

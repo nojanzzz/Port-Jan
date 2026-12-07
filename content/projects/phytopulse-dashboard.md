@@ -17,8 +17,8 @@ tools: [React, Three.js]
 
 ## Overview
 
-TODO: Phase 2 — short project write-up.
+A greenhouse monitoring dashboard: a 3D view of the greenhouse next to readings for temperature, humidity, soil moisture, CO₂ and light. It is a working demo that runs on simulated data.
 
 ## My role
 
-Built with AI-assisted development; I designed the system architecture and hardware integration.
+Built with AI-assisted development: I came up with the concept and the features and adjusted the result; most of the code was written with AI tools.

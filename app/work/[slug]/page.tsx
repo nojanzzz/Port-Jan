@@ -68,7 +68,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
           <p className="lede">{project.summary}</p>
           {project.aiAssisted && (
             <p className="note" style={{ marginTop: "var(--s-4)" }}>
-              Built with AI-assisted development; I designed the system architecture and hardware integration.
+              Built with AI-assisted development: I came up with the concept and the features and adjusted the result; most of the code was written with AI tools.
             </p>
           )}
         </header>

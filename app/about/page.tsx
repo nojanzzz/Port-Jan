@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { education, english, experience, site, skills } from "@/content/site";
+import { aboutStory, education, english, experience, site, skills } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -20,12 +20,11 @@ export default function AboutPage() {
 
       <div className="two-col" style={{ marginBottom: "var(--s-8)" }}>
         <div>
-          <p className="todo">TODO: short story — written with Naufal in Phase 2.</p>
+          {aboutStory.map((para) => <p key={para.slice(0, 32)}>{para}</p>)}
           <p className="btn-row">
             {site.cv && <a href={site.cv} className="btn btn--secondary" download>Download CV (PDF)</a>}
             <Link href="/contact" className="btn btn--primary">Start a project</Link>
           </p>
-          {!site.cv && <p className="todo">TODO: Naufal supplies an updated English CV; the download link is hidden until then.</p>}
         </div>
         <div className="media" style={{ maxWidth: "22rem" }}>
           <Image src="/images/naufal.webp" alt={`Portrait of ${site.name}`} width={900} height={900} sizes="352px" />
@@ -76,7 +75,7 @@ export default function AboutPage() {
                 <ul className="tags">
                   {g.items.map((item) => <li key={item} className="tag">{item}</li>)}
                 </ul>
-                {"note" in g && g.note && <p className="dl__sub" style={{ margin: "var(--s-2) 0 0" }}>{g.note}</p>}
+                {g.note && <p className="dl__sub" style={{ margin: "var(--s-2) 0 0" }}>{g.note}</p>}
               </dd>
             </div>
           ))}

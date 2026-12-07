@@ -17,8 +17,8 @@ tools: [FastAPI, WebSockets, Python, Leaflet.js]
 
 ## Overview
 
-TODO: Phase 2 — short project write-up.
+A browser dashboard for driving a ground robot remotely: drive controls, a live camera view, a map with the vehicle's position, and telemetry. It is a working demo and is not connected to a deployed robot.
 
 ## My role
 
-Built with AI-assisted development; I designed the system architecture and hardware integration.
+Built with AI-assisted development: I came up with the concept and the features and adjusted the result; most of the code was written with AI tools.

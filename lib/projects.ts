@@ -49,7 +49,8 @@ export type Project = {
 };
 
 // Case study template, BRIEF §5. Tier 1 pages always show every section, in this
-// order; a section missing from the content file renders as a visible TODO.
+// order; a section missing from the content file renders as a visible TODO
+// (except "What I'd do differently" on design-stage projects, BRIEF §12).
 export const CASE_STUDY_SECTIONS = [
   { key: "problem", title: "Problem" },
   { key: "constraints", title: "Constraints" },
@@ -105,11 +106,14 @@ function load(file: string): Project {
     const ordered = [
       ...(extrasAfter.get("") ?? []),
       ...CASE_STUDY_SECTIONS.flatMap(({ key, title }) => [
-        byKey.get(key) ?? {
+        // BRIEF §12: a design-stage project may leave out "What I'd do differently".
+        ...(!byKey.has(key) && key === "what-id-do-differently" && data.status === "design"
+          ? []
+          : [byKey.get(key) ?? {
           key,
           title,
           html: `<p class="todo">TODO: ${title} — not written yet.</p>`,
-        },
+        }]),
         ...(extrasAfter.get(key) ?? []),
       ]),
     ];
