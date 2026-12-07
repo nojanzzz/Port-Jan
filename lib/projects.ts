@@ -16,8 +16,14 @@ export type ProjectImage = { src: string; width: number; height: number; alt: st
 export type GalleryImage = ProjectImage & { caption: string };
 
 // Optional `videos` in frontmatter (BRIEF §9), rendered in the Result section.
-// Vertical videos are YouTube Shorts and get a 9:16 frame.
-export type ProjectVideo = { id: string; title: string; orientation: "vertical" | "horizontal" };
+// Vertical videos are YouTube Shorts and get a 9:16 frame. `poster` is an optional
+// local image (crop it to the frame) shown until the visitor presses play.
+export type ProjectVideo = {
+  id: string;
+  title: string;
+  orientation: "vertical" | "horizontal";
+  poster?: ProjectImage;
+};
 
 export type Section = { key: string; title: string; html: string };
 
@@ -122,7 +128,11 @@ function load(file: string): Project {
     if (!v.id || !v.title || (orientation !== "vertical" && orientation !== "horizontal")) {
       throw new Error(`${file}: every video needs an id, a title and orientation vertical|horizontal`);
     }
-    return { id: String(v.id), title: v.title, orientation };
+    const p = v.poster;
+    if (p && (!p.src || !p.width || !p.height || !p.alt)) {
+      throw new Error(`${file}: video ${v.id} poster needs src, width, height and alt`);
+    }
+    return { id: String(v.id), title: v.title, orientation, poster: p };
   });
 
   return {

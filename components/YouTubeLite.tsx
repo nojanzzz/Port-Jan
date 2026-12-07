@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import type { ProjectImage } from "@/lib/projects";
 
-// Shows a local poster image (or a plain panel) and loads the YouTube iframe only
+// Shows a local poster image (or an empty panel) and loads the YouTube iframe only
 // on click, so the page does not pay for YouTube's ~1 MB of scripts up front and
 // makes no request to YouTube until the visitor asks for the video.
 export function YouTubeLite({
@@ -43,7 +43,8 @@ export function YouTubeLite({
               priority={priority}
             />
           ) : (
-            <span className="video__panel" aria-hidden="true">{title}</span>
+            // The title is in the caption below; the panel stays empty.
+            <span className="video__panel" aria-hidden="true" />
           )}
           {/* Button sits over the poster so the image keeps its own alt text */}
           <button type="button" className="video__button" onClick={() => setActive(true)}>

@@ -14,7 +14,7 @@ export function VideoList({ videos }: { videos: ProjectVideo[] }) {
           const url = vertical ? `https://youtube.com/shorts/${v.id}` : `https://youtu.be/${v.id}`;
           return (
             <figure key={v.id} className={vertical ? "videos__item" : "videos__item videos__item--wide"}>
-              <YouTubeLite id={v.id} title={v.title} vertical={vertical} />
+              <YouTubeLite id={v.id} title={v.title} poster={v.poster} vertical={vertical} />
               <figcaption className="fig">
                 <span>
                   <span className="fig__no">Video {String(i + 1).padStart(2, "0")}</span> — {v.title}

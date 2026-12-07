@@ -51,9 +51,19 @@ videos:
   - id: GzpWH8u_MD4
     title: Attendance device in use — card tap and response
     orientation: vertical
+    poster:
+      src: /images/projects/nfc-video-poster-20x4.webp
+      width: 720
+      height: 1280
+      alt: Close-up of the installed 20x4 LCD unit on its wall board, the screen reading "Absensi Pegawai — Silahkan tap kartu RFID".
   - id: BzNYYA23DFo
     title: Attendance device in use — second demo
     orientation: vertical
+    poster:
+      src: /images/projects/nfc-video-poster-16x2.webp
+      width: 720
+      height: 1280
+      alt: Close-up of the installed 16x2 LCD unit in its blue bezel, the screen reading "Silahkan Tap Kartu RFID", with the red status LED lit below.
 tools: [ESP32 DevKit (ESP-WROOM-32), PN532 NFC module, MQTT, C/C++ (Arduino framework), Fritzing, Perfboard, I2C LCD 16x2, I2C LCD 20x4, 1.8" SPI TFT]
 ---
 

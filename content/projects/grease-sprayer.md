@@ -71,7 +71,7 @@ The client wanted that job automated, and also wanted early warning: some points
 ## How it works
 
 - **Scheduled spraying.** The device sprays grease onto the moving parts every 7 hours. An ESP32-S3 drives a relay and a servo; the servo presses the trigger of an aerosol grease can held in the housing.
-- **Vibration monitoring.** Vibration sensors are attached to the points of the machine that matter. The ESP32 compares readings against thresholds that separate a safe level from a warning level.
+- **Vibration monitoring.** Vibration sensors are attached to the points of the machine that matter. The ESP32 compares readings against thresholds that separate a safe level from a warning level, and uses them to decide whether an extra spray is needed.
 - **Operator alerts.** When vibration passes the warning threshold, an alert appears on the web dashboard the operator uses to monitor the machine.
 
 ## My role
@@ -102,5 +102,5 @@ The device was delivered between December 2025 and April 2026 and installed on t
 
 ## What I'd do differently
 
-- **Redesign the housing to be more compact.**
+- **A more compact housing.** I would redesign it to take up less space around the can and the electronics.
 - **A flexible mounting bracket** instead of a dedicated stand, so the device can be fitted wherever the machine needs greasing.
