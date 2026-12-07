@@ -11,6 +11,15 @@ hero:
   width: 781
   height: 424
   alt: "Four solar panels on a single white steel post in a garden, tilted toward the sky, with cables running down the post."
+videos:
+  - id: M42z5uaeUo8
+    title: Tracking test — following a phone flashlight
+    orientation: horizontal
+    poster:
+      src: /images/projects/dual-axis-solar-tracker.webp
+      width: 781
+      height: 424
+      alt: Four solar panels on a single white steel post in a garden, tilted toward the sky.
 tools: [Welding, Cutting, Drilling, Lathe, ESP32, Linear actuators, LDR sensors]
 ---
 
@@ -21,3 +30,7 @@ A team project for a university course. Light sensors (LDRs) tell an ESP32 where
 ## My role
 
 I was the person in charge (PIC) of the mechanical team. I oversaw the construction of the tracker's entire mechanism and structure, including the fabrication: welding, cutting, drilling and lathe work.
+
+## Result
+
+The tracker was tested by moving a phone flashlight around the sensors: the panel array turns to follow the light (video below).

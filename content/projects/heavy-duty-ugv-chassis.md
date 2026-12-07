@@ -11,6 +11,15 @@ hero:
   width: 1219
   height: 739
   alt: "A person pushing a black welded steel UGV chassis by its blue tubular handlebar; the chassis has a blue roll-cage frame, red swing arms and four knobby off-road tyres."
+videos:
+  - id: uzPsViZOq3E
+    title: Drivetrain test — rear wheel turning under motor power
+    orientation: vertical
+    poster:
+      src: /images/projects/heavy-duty-ugv-chassis-video-poster.webp
+      width: 416
+      height: 739
+      alt: The black welded UGV chassis with its blue handlebar, red swing-arm legs and knobby off-road tyres, held by a person standing behind it.
 tools: [MIG/FCAW welding (gasless), Metal fabrication, Chain drive, BLDC motors (1500 W, 48 V)]
 ---
 
@@ -26,6 +35,4 @@ A heavy-duty chassis for an unmanned ground vehicle, built at the Electromechani
 
 ## Result
 
-The frame is complete and the drive system is fitted. The drivetrain was tested by running the wheel on one leg.
-
-TODO: link to the test video (YouTube, unlisted) once Naufal uploads it.
+The frame is complete and the drive system is fitted. The drivetrain was tested by running the rear wheel on one leg (video below).
